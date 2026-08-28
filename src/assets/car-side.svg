@@ -1,0 +1,216 @@
+<svg class="car-svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".30" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gSpec" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gGlass" x1=".1" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#b9dcff" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#2e4358" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0b1118" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#272c35"/>
+    </linearGradient>
+    <radialGradient id="gTire" cx=".5" cy=".5" r=".5">
+      <stop offset=".6" stop-color="#090a0d"/><stop offset=".8" stop-color="#191c22"/><stop offset=".97" stop-color="#0b0c10"/><stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="gRim" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#c3cad8"/><stop offset=".4" stop-color="#6b7382"/><stop offset=".72" stop-color="#39404c"/><stop offset="1" stop-color="#98a1b1"/>
+    </linearGradient>
+    <linearGradient id="gLampF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/><stop offset=".55" stop-color="#93b9da"/><stop offset="1" stop-color="#3a5169"/>
+    </linearGradient>
+    <linearGradient id="gLampR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c1016"/><stop offset=".35" stop-color="#e02434"/><stop offset="1" stop-color="#7d121c"/>
+    </linearGradient>
+    <linearGradient id="gLower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gGrille" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#141821"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <g id="wheelDef">
+      <circle r="76" fill="url(#gTire)"/>
+      <circle r="76" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="1.2"/>
+      <circle r="67" fill="none" stroke="#23272f" stroke-width="2.5"/>
+      <circle r="62" fill="none" stroke="#101318" stroke-width="4"/>
+      <circle r="58" fill="#0d0f13"/>
+      <circle r="56" fill="#1c2027" stroke="url(#gRim)" stroke-width="3"/>
+      <g fill="url(#gRim)">
+        <g><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(72)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(144)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(216)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(288)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+      </g>
+      <circle r="15" fill="#0f1116" stroke="#6a7383" stroke-width="1.5"/>
+      <circle r="7" fill="#2a323d"/>
+    </g>
+
+    <g id="brakeDef">
+      <circle r="48" fill="#3a4049"/>
+      <circle r="48" fill="none" stroke="#646c7b" stroke-width="1.5"/>
+      <circle r="41" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="32" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="24" fill="#23272f"/>
+      <path d="M-48-14 A48 48 0 0 1 -29-39 L-15-30 A34 34 0 0 0 -28-12 Z" fill="#1d68c8"/>
+    </g>
+  </defs>
+
+  <g class="car-root">
+    <ellipse class="car-shadow" cx="592" cy="396" rx="470" ry="18" fill="#000000" opacity=".6"/>
+
+    <g class="part" data-part="brake-f"><use href="#brakeDef" x="276" y="329"/></g>
+    <g class="part" data-part="brake-r"><use href="#brakeDef" x="872" y="329"/></g>
+    <g class="part" data-part="wheel-f"><g class="spin"><use href="#wheelDef" x="276" y="329"/></g></g>
+    <g class="part" data-part="wheel-r"><g class="spin"><use href="#wheelDef" x="872" y="329"/></g></g>
+
+    <g class="part" data-part="chassis">
+      <path fill="#12151a" stroke="#333a46" stroke-width="1.2" d="M112 366 L100 340 L94 296 L98 252 L108 218 L130 202
+        C238 194 350 189 452 184 L472 182 L636 112 L742 110
+        C812 118 880 142 935 172 L1030 186 L1058 184 L1072 177 L1080 190 L1084 222 L1082 288 L1072 330 L1052 356
+        L953 358 A86 86 0 0 0 791 358 L355 358 A84 84 0 0 0 197 358 L150 360 Z"/>
+      <path fill="#080a0d" d="M470 196 L640 130 L738 128 L918 180 L900 306 L500 306 Z"/>
+      <rect x="196" y="306" width="856" height="52" fill="#0b0d11"/>
+    </g>
+
+    <g class="part" data-part="engine">
+      <rect x="214" y="238" width="192" height="76" rx="7" fill="#252a33" stroke="#525a6b" stroke-width="1.5"/>
+      <rect x="230" y="212" width="150" height="32" rx="9" fill="#30363f" stroke="#5f6878" stroke-width="1.5"/>
+      <rect x="242" y="219" width="126" height="7" rx="3.5" fill="#0e1014"/>
+      <circle cx="198" cy="288" r="25" fill="#2b313a" stroke="#5b6474" stroke-width="1.5"/>
+      <circle cx="198" cy="288" r="11" fill="#111419"/>
+      <path d="M406 250 L438 250 L446 296 L406 296 Z" fill="#272d36" stroke="#4c5566" stroke-width="1.2"/>
+      <g stroke="#626b7c" stroke-width="2.5" fill="none">
+        <path d="M238 246 v-16"/><path d="M272 246 v-16"/><path d="M306 246 v-16"/><path d="M340 246 v-16"/>
+      </g>
+      <path d="M214 318 L406 318 L400 336 L220 336 Z" fill="#1b1f26"/>
+    </g>
+
+    <g class="part" data-part="interior">
+      <path d="M474 196 L558 206 L568 240 L520 246 L488 236 Z" fill="#1d2128"/>
+      <ellipse cx="558" cy="244" rx="21" ry="25" fill="none" stroke="#3c434e" stroke-width="5"/>
+      <path d="M634 212 C628 256 630 290 638 316 L692 316 C700 288 702 238 700 212 C686 200 648 200 634 212 Z" fill="#171b21"/>
+      <path d="M644 219 C638 256 640 286 648 310 L684 310 C690 284 692 238 690 219 Z" fill="#232833"/>
+      <path d="M646 224 L688 224" stroke="#c8161d" stroke-width="3"/>
+      <path d="M700 300 L782 300 L790 330 L640 330 L640 312 Z" fill="#1a1e25"/>
+      <rect x="486" y="330" width="302" height="16" rx="3" fill="#0e1116"/>
+    </g>
+
+    <g class="part" data-part="glass">
+      <path fill="url(#gGlass)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="url(#gGlass)" d="M776 166 L744 117 L792 124 L846 152 L838 165 Z"/>
+    </g>
+
+    <g class="part" data-part="quarter">
+      <path class="pnl" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.4" d="M788 250 C864 234 950 240 1046 264"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M788 245 C864 229 950 235 1046 259"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="2" d="M872 194 C912 208 928 234 930 262"/>
+      <path fill="url(#gLower)" d="M782 300 L1050 286 L1040 330 L968 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+    </g>
+
+    <g class="part" data-part="roof">
+      <path fill="url(#gCarbon)" stroke="#08090c" stroke-width="1" d="M628 120 L636 110 L742 108 L800 122 L794 133 L740 119 L637 121 Z"/>
+      <path fill="#ffffff" opacity=".07" d="M640 112 L738 110 L740 114 L641 116 Z"/>
+    </g>
+
+    <g class="part" data-part="door">
+      <path class="pnl" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path fill="url(#gSpec)" d="M452 234 L788 224 L788 242 L452 252 Z" opacity=".5"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="2.4" d="M452 256 L786 246"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M452 251 L786 241"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" d="M470 320 C560 310 700 308 780 314"/>
+      <rect x="688" y="210" width="48" height="11" rx="5.5" fill="#0d1015" opacity=".9"/>
+      <path d="M452 332 L784 326 L782 352 L450 356 Z" fill="url(#gCarbon)"/>
+      <path fill="url(#gGlass)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="#ffffff" opacity=".1" d="M498 174 L620 124 L648 124 L520 176 Z"/>
+    </g>
+
+    <g class="part" data-part="fender">
+      <path class="pnl" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path fill="url(#gSpec)" d="M196 246 L452 238 L452 256 L198 264 Z" opacity=".45"/>
+      <path d="M368 232 L420 228 L426 286 L374 288 Z" fill="#0c0f13"/>
+      <path d="M376 240 L416 237 L420 278 L380 280 Z" fill="#1a1e26"/>
+      <g stroke="#525a68" stroke-width="2.2"><path d="M382 248 L412 246"/><path d="M383 259 L413 257"/><path d="M384 270 L414 268"/></g>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.2" d="M200 266 C282 252 380 248 452 250"/>
+      <path fill="url(#gLower)" d="M200 300 L452 292 L448 358 L355 358 A84 84 0 0 0 197 358 Z"/>
+    </g>
+
+    <g class="part" data-part="hood">
+      <path class="pnl" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path fill="#ffffff" opacity=".22" d="M142 202 C250 194 350 189 452 184 L452 187 C350 191 250 196 143 204 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.3" d="M150 205 C252 197 352 192 452 188"/>
+    </g>
+
+    <g class="part" data-part="trunk">
+      <path class="pnl" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path fill="#ffffff" opacity=".24" d="M938 174 L1030 185 L1057 182 L1073 172 L1076 176 L1058 186 L1030 189 L938 177 Z"/>
+      <path fill="#000000" opacity=".22" d="M1060 190 L1078 196 L1078 202 L1058 195 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-f">
+      <path class="pnl" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path d="M112 296 L190 302 L195 344 L126 348 L106 326 Z" fill="#090b0f"/>
+      <path d="M120 306 L184 310 L188 336 L130 338 Z" fill="#161a21"/>
+      <path d="M126 314 L180 317 L182 330 L134 331 Z" fill="#0c0f14"/>
+      <path d="M104 348 L196 342 L198 356 L110 364 Z" fill="url(#gCarbon)"/>
+      <path d="M188 208 L196 268 L190 268 L182 209 Z" fill="#000000" opacity=".18"/>
+    </g>
+
+    <g class="part" data-part="grille">
+      <path fill="url(#gGrille)" d="M112 212 L130 208 L122 250 L120 296 L124 338 L106 334 L98 292 L102 248 Z"/>
+      <g stroke="#333b47" stroke-width="1.5" fill="none">
+        <path d="M107 224 L126 220"/><path d="M104 244 L123 241"/><path d="M103 264 L121 262"/>
+        <path d="M102 284 L120 283"/><path d="M103 304 L121 304"/><path d="M105 322 L123 323"/>
+      </g>
+      <path fill="#ffffff" opacity=".06" d="M112 212 L130 208 L127 224 L109 228 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-r">
+      <path class="pnl" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path class="shd" fill="url(#gShade)" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path d="M978 336 L1062 326 L1044 356 L966 358 Z" fill="url(#gCarbon)"/>
+      <g fill="#08090c">
+        <rect x="986" y="324" width="30" height="14" rx="7"/><rect x="1024" y="316" width="30" height="14" rx="7"/>
+      </g>
+      <g fill="#7e8794" opacity=".5">
+        <rect x="988" y="326" width="26" height="4" rx="2"/><rect x="1026" y="318" width="26" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <g class="part" data-part="lights">
+      <path d="M128 206 L206 198 L212 228 L134 240 Z" fill="#0a0e14"/>
+      <path d="M133 210 L201 203 L206 224 L139 235 Z" fill="url(#gLampF)"/>
+      <path d="M136 226 L203 218 L205 226 L138 235 Z" fill="#eaf5ff"/>
+      <path d="M140 212 L196 207 L197 212 L141 217 Z" fill="#ffffff" opacity=".75"/>
+      <path d="M1006 194 L1078 206 L1080 236 L1004 224 Z" fill="#0c0608"/>
+      <path d="M1011 199 L1073 210 L1075 222 L1009 212 Z" fill="url(#gLampR)"/>
+      <path d="M1010 216 L1074 226 L1074 231 L1010 221 Z" fill="#ff5f5f" opacity=".85"/>
+    </g>
+
+    <g class="part" data-part="mirror">
+      <path d="M488 168 L470 150 L440 152 L436 168 L462 178 Z" fill="url(#gCarbon)"/>
+      <path d="M470 152 L444 154 L442 162 L468 160 Z" fill="#2f353f"/>
+    </g>
+  </g>
+</svg>

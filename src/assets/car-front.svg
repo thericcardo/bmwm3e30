@@ -1,0 +1,118 @@
+<svg class="car-front-svg" viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="fBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="fSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".5"/>
+      <stop offset=".16" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="fGlass" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#c9e4ff" stop-opacity=".38"/>
+      <stop offset=".5" stop-color="#25384c" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#080d13" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="fCarbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3039"/><stop offset=".5" stop-color="#111419"/><stop offset="1" stop-color="#262b34"/>
+    </linearGradient>
+    <linearGradient id="fGrille" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#191d25"/><stop offset=".5" stop-color="#0a0d12"/><stop offset="1" stop-color="#040507"/>
+    </linearGradient>
+    <linearGradient id="fLamp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1219"/><stop offset=".5" stop-color="#2a3442"/><stop offset="1" stop-color="#0d1219"/>
+    </linearGradient>
+    <radialGradient id="fHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bfe4ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g class="cf-root">
+    <ellipse cx="450" cy="618" rx="330" ry="20" fill="#000000" opacity=".6"/>
+
+    <!-- ruote che sbucano ai lati -->
+    <g class="cf-part" data-cf="wheels">
+      <path d="M96 432 L150 428 L156 596 L100 600 Z" fill="#0a0c0f"/>
+      <path d="M804 432 L750 428 L744 596 L800 600 Z" fill="#0a0c0f"/>
+    </g>
+
+    <!-- tetto + parabrezza -->
+    <g class="cf-part" data-cf="roof">
+      <path d="M262 66 L638 66 L664 96 L236 96 Z" fill="url(#fCarbon)"/>
+      <path d="M236 96 L664 96 L716 186 L184 186 Z" fill="url(#fGlass)"/>
+      <path d="M250 104 L330 104 L246 178 L196 178 Z" fill="#ffffff" opacity=".07"/>
+      <path d="M184 186 L716 186 L724 200 L176 200 Z" fill="#14181f"/>
+    </g>
+
+    <!-- specchietti M -->
+    <g class="cf-part" data-cf="mirrors">
+      <path d="M176 206 L120 196 L86 206 L92 232 L150 236 L180 226 Z" fill="url(#fCarbon)"/>
+      <path d="M724 206 L780 196 L814 206 L808 232 L750 236 L720 226 Z" fill="url(#fCarbon)"/>
+      <path d="M120 200 L92 208 L96 224 L128 222 Z" fill="#39414d"/>
+      <path d="M780 200 L808 208 L804 224 L772 222 Z" fill="#39414d"/>
+    </g>
+
+    <!-- cofano e spalle -->
+    <g class="cf-part" data-cf="body">
+      <path class="pnl" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <path fill="url(#fBody)" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <path fill="url(#fSide)" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <!-- power domes -->
+      <path fill="none" stroke="#000000" stroke-opacity=".22" stroke-width="3" d="M296 208 C286 238 282 262 284 292"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" d="M301 208 C291 238 287 262 289 292"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".22" stroke-width="3" d="M604 208 C614 238 618 262 616 292"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" d="M599 208 C609 238 613 262 611 292"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2.5" d="M120 300 C240 286 660 286 780 300"/>
+    </g>
+
+    <!-- fari -->
+    <g class="cf-part" data-cf="lights">
+      <path d="M120 292 L318 300 L322 344 L128 342 Z" fill="#090d13"/>
+      <path d="M780 292 L582 300 L578 344 L772 342 Z" fill="#090d13"/>
+      <g class="cf-beam">
+        <path d="M132 302 L310 309 L312 322 L136 318 Z" fill="#dceeff"/>
+        <path d="M768 302 L590 309 L588 322 L764 318 Z" fill="#dceeff"/>
+        <path d="M140 326 L226 328 L226 336 L142 334 Z" fill="#9ec9ee"/>
+        <path d="M760 326 L674 328 L674 336 L758 334 Z" fill="#9ec9ee"/>
+        <ellipse cx="200" cy="316" rx="120" ry="42" fill="url(#fHalo)" opacity=".5"/>
+        <ellipse cx="700" cy="316" rx="120" ry="42" fill="url(#fHalo)" opacity=".5"/>
+      </g>
+    </g>
+
+    <!-- calandra verticale -->
+    <g class="cf-part" data-cf="grille">
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="#05070a"/>
+      <rect x="458" y="238" width="90" height="268" rx="18" fill="#05070a"/>
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="url(#fGrille)"/>
+      <rect x="458" y="238" width="90" height="268" rx="18" fill="url(#fGrille)"/>
+      <g class="cf-slats" stroke="#39414f" stroke-width="3" stroke-linecap="round">
+        <path d="M364 252 L364 492"/><path d="M380 250 L380 494"/><path d="M396 249 L396 495"/>
+        <path d="M412 250 L412 494"/><path d="M428 252 L428 492"/>
+        <path d="M470 252 L470 492"/><path d="M486 250 L486 494"/><path d="M502 249 L502 495"/>
+        <path d="M518 250 L518 494"/><path d="M534 252 L534 492"/>
+      </g>
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="none" stroke="#5b6474" stroke-width="0"/>
+      <rect x="350" y="236" width="94" height="272" rx="20" fill="none" stroke="#2f3743" stroke-width="3"/>
+      <rect x="456" y="236" width="94" height="272" rx="20" fill="none" stroke="#2f3743" stroke-width="3"/>
+    </g>
+
+    <!-- paraurti inferiore -->
+    <g class="cf-part" data-cf="bumper">
+      <path d="M90 520 L810 520 L800 566 L100 566 Z" fill="url(#fCarbon)"/>
+      <path d="M104 396 L332 404 L340 500 L112 500 Z" fill="#07090c"/>
+      <path d="M118 410 L322 417 L328 488 L124 488 Z" fill="#12161d"/>
+      <path d="M796 396 L568 404 L560 500 L788 500 Z" fill="#07090c"/>
+      <path d="M782 410 L578 417 L572 488 L776 488 Z" fill="#12161d"/>
+      <g stroke="#2b323d" stroke-width="3">
+        <path d="M126 432 L320 438"/><path d="M126 452 L320 458"/><path d="M126 472 L320 476"/>
+        <path d="M774 432 L580 438"/><path d="M774 452 L580 458"/><path d="M774 472 L580 476"/>
+      </g>
+      <path d="M100 552 L800 552 L796 570 L104 570 Z" fill="#0a0c10"/>
+      <path d="M340 508 L560 508 L556 534 L344 534 Z" fill="#0b0e13"/>
+    </g>
+  </g>
+</svg>
