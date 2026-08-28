@@ -1,0 +1,206 @@
+<title>Anatomia della M4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&amp;family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>/*CSS*/</style>
+
+<canvas id="spark" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" data-go="top">
+    <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>M4 <em>Competition</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#esploso" data-go="esploso">Esploso</a>
+    <a href="#apertura" data-go="apertura">Apertura</a>
+    <a href="#volto" data-go="volto">Il volto</a>
+    <a href="#telemetria" data-go="telemetria">Telemetria</a>
+    <a href="#colori" data-go="colori">Colori</a>
+  </nav>
+  <div class="nav-meta">G82 · 2021—</div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas class="hero-dust" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-copy wrap">
+      <div class="eyebrow">BMW · G82 · Monaco di Baviera</div>
+      <h1 class="h-xl hero-title" data-split>M4 COMPETITION</h1>
+      <div class="hero-sub">
+        <p class="lead" data-blur>Sei cilindri in linea. Due turbo. Un telaio nato per la pista e omologato per la strada.</p>
+        <p class="shiny">Scorri per smontarla</p>
+      </div>
+    </div>
+
+    <div class="hero-car" id="heroCar"><div class="holder"><!--CAR_SIDE--></div></div>
+
+    <div class="hero-specs wrap">
+      <div class="hero-spec"><b class="tnum">510</b><span>CV</span></div>
+      <div class="hero-spec"><b class="tnum">650</b><span>Nm</span></div>
+      <div class="hero-spec"><b class="tnum">3.9</b><span>s 0—100</span></div>
+      <div class="hero-spec"><b class="tnum">290</b><span>km/h</span></div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- ============ BANDA ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-row" data-dir="1"><span>510 CV · 650 Nm · 3.9 s · 290 km/h ·</span></div>
+    <div class="marquee-row solid" data-dir="-1"><span>S58 · BITURBO · M xDRIVE · CFRP ·</span></div>
+  </div>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">Manifesto</div>
+      <p class="manifesto-txt" data-reveal>Non è una coupé che accelera. È una coupé che decide. Ogni pannello serve a una cosa sola: tenere il sei cilindri incollato all'asfalto quando tutto il resto cede.</p>
+      <div class="facts">
+        <div class="fact"><span>Codice progetto</span><b>G82</b></div>
+        <div class="fact"><span>Architettura</span><b>6 cilindri in linea</b></div>
+        <div class="fact"><span>Alimentazione</span><b>Biturbo TwinPower</b></div>
+        <div class="fact"><span>Trazione</span><b>Posteriore o M xDrive</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 · SCOMPOSIZIONE ============ -->
+  <section class="scene" id="esploso">
+    <div class="scene-pin">
+      <div class="scene-head wrap">
+        <div class="eyebrow">Capitolo 01 — Scomposizione</div>
+        <h2 class="h-lg">Diciannove pezzi,<br>una sola idea.</h2>
+      </div>
+      <div class="stage">
+        <div class="stage-inner" id="explodeStage">
+          <!--CAR_SIDE-->
+          <div class="labels" id="explodeLabels"></div>
+        </div>
+      </div>
+      <div class="scene-foot wrap">
+        <span>Componenti isolati <b class="tnum" id="partCount">0</b>/19</span>
+        <span>continua a scorrere</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · APERTURA ============ -->
+  <section class="scene scene-doors" id="apertura">
+    <div class="scene-pin">
+      <div class="scene-head wrap">
+        <div class="eyebrow">Capitolo 02 — Apertura</div>
+        <h2 class="h-lg">Si apre come<br>si guida.</h2>
+      </div>
+      <div class="stage">
+        <div class="stage-inner" id="doorsStage">
+          <div class="stage-light" aria-hidden="true"></div>
+          <!--CAR_SIDE-->
+        </div>
+      </div>
+      <div class="phases wrap" id="phases">
+        <div class="phase"><b>01</b><div><h3>Cofano</h3><p>Sotto: il sei cilindri S58, biturbo, basamento chiuso e albero forgiato.</p></div></div>
+        <div class="phase"><b>02</b><div><h3>Portiera</h3><p>Cristalli senza cornice, sedili a guscio, cinture M a contrasto.</p></div></div>
+        <div class="phase"><b>03</b><div><h3>Baule</h3><p>Spoiler integrato nel portellone e 440 litri di carico utile.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · IL VOLTO ============ -->
+  <section class="section" id="volto">
+    <div class="wrap face-grid">
+      <div class="face-copy">
+        <div class="eyebrow">Capitolo 03 — Il volto</div>
+        <h2 class="h-lg">Impossibile<br>non riconoscerla.</h2>
+        <div class="notes">
+          <div class="note"><b>01</b><div><h3 data-scramble>Calandra verticale</h3><p>Doppio rene a sviluppo verticale: più aria ai radiatori, più identità.</p></div></div>
+          <div class="note"><b>02</b><div><h3 data-scramble>Fari adattivi</h3><p>Firma luminosa a due elementi, abbaglianti a matrice di LED.</p></div></div>
+          <div class="note"><b>03</b><div><h3 data-scramble>Prese laterali</h3><p>Alimentano intercooler e freni anteriori.</p></div></div>
+        </div>
+      </div>
+      <div class="face-car" id="faceCar"><!--CAR_FRONT--></div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · TELEMETRIA ============ -->
+  <section class="section telemetry" id="telemetria">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="eyebrow">Capitolo 04 — Telemetria</div>
+      <h2 class="h-lg tele-title">I numeri non<br><span class="grad">si discutono.</span></h2>
+
+      <div class="tele-grid">
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="510">0</b><span>CV</span></div>
+          <div class="tele-l">Potenza massima</div><div class="tele-n">a 6.250 giri/min</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="650">0</b><span>Nm</span></div>
+          <div class="tele-l">Coppia massima</div><div class="tele-n">da 2.750 a 5.500 giri</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="3.9" data-dec="1">0</b><span>s</span></div>
+          <div class="tele-l">0—100 km/h</div><div class="tele-n">3,5 s con M xDrive</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="290">0</b><span>km/h</span></div>
+          <div class="tele-l">Velocità massima</div><div class="tele-n">con M Driver’s Package</div>
+        </div>
+      </div>
+
+      <div class="tele-table">
+        <div class="trow"><span>Motore</span><i></i><span>S58B30T0 · 2.993 cm³</span></div>
+        <div class="trow"><span>Architettura</span><i></i><span>6 cilindri in linea, biturbo</span></div>
+        <div class="trow"><span>Cambio</span><i></i><span>8 rapporti M Steptronic</span></div>
+        <div class="trow"><span>Regime massimo</span><i></i><span>7.200 giri/min</span></div>
+        <div class="trow"><span>Massa DIN</span><i></i><span>1.725 kg</span></div>
+        <div class="trow"><span>Passo</span><i></i><span>2.857 mm</span></div>
+        <div class="trow"><span>Pneumatici</span><i></i><span>275/35 R19 — 285/30 R20</span></div>
+        <div class="trow"><span>Freni</span><i></i><span>M Compound · opz. carboceramici</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · LIVREA ============ -->
+  <section class="section colors" id="colori">
+    <div class="wrap">
+      <div class="colors-head">
+        <div>
+          <div class="eyebrow">Capitolo 05 — Livrea</div>
+          <h2 class="h-lg">Sette modi<br>di dire M4.</h2>
+        </div>
+        <div class="colors-read">
+          <div class="colors-name" id="paintName">Alpinweiß</div>
+          <div class="colors-code" id="paintCode">Codice 300 · #EEF0F3</div>
+        </div>
+      </div>
+      <div class="colors-car" id="colorsCar">
+        <div class="colors-floor" aria-hidden="true"></div>
+        <!--CAR_SIDE-->
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <h2 class="h-xl footer-big" data-split>M4</h2>
+    <p class="lead">Il resto lo racconta il rumore del sei cilindri a 7.200 giri.</p>
+    <button type="button" class="cta magnet" data-go="top"><span class="shiny">Torna in cima</span></button>
+    <div class="footer-meta">
+      <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p>Progetto dimostrativo indipendente, non affiliato né approvato da BMW AG. Marchi e denominazioni citati appartengono ai rispettivi proprietari.</p>
+      <p>Illustrazioni vettoriali originali · animazioni GSAP + ScrollTrigger</p>
+    </div>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>/*JS*/</script>

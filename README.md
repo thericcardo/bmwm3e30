@@ -30,6 +30,21 @@ livrea mentre si scorre.
 - **OGL** — particelle del hero
 - Font self-hosted (Archivo, Inter, JetBrains Mono): nessuna richiesta esterna a runtime
 
+## Versione monofile
+
+`standalone/` contiene la stessa pagina in **un solo file HTML**, senza build:
+si apre con un doppio clic o si pubblica come artifact. Le animazioni sono
+riscritte in JavaScript nativo su GSAP + ScrollTrigger (i componenti React Bits
+richiedono React e non possono girare in un file autonomo).
+
+```bash
+python3 standalone/build.py   # rigenera standalone/anatomia-m4.html
+```
+
+Il generatore incorpora i due SVG e assegna identificatori distinti a ciascuna
+delle quattro copie della vista laterale: senza questo passaggio tutti i
+riferimenti `url(#...)` punterebbero alla prima istanza nel documento.
+
 ## Avvio
 
 ```bash

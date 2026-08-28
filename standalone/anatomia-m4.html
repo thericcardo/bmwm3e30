@@ -1,0 +1,2188 @@
+<title>Anatomia della M4</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&amp;family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* ============================================================
+   Anatomia della M4 — foglio di stile unico
+   Tema singolo e deliberato: officina di notte. Ogni colore e'
+   dichiarato esplicitamente, la pagina non eredita nulla dall'host.
+   ============================================================ */
+:root {
+  --ink:      #06070a;   /* nero con deriva blu, non grigio neutro */
+  --ink-2:    #0a0c11;
+  --surface:  #10131a;
+  --line:     #1d222c;
+  --line-2:   #2a3140;
+  --txt:      #e9edf4;
+  --txt-2:    #9aa4b5;
+  --txt-3:    #5d6779;
+  --m-blue:   #1e6bd6;
+  --m-navy:   #2b3e88;
+  --m-red:    #e2192e;
+  --paint:    #e9ecf1;   /* la livrea: unica massa chiara della pagina */
+
+  --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --f-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease:   cubic-bezier(.22, 1, .36, 1);
+  --gutter: clamp(20px, 5vw, 80px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--txt);
+  font-family: var(--f-body);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--m-red); color: #fff; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--m-blue); outline-offset: 3px; border-radius: 3px; }
+
+/* ---------- impalcatura ---------- */
+.wrap    { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.section { position: relative; padding-block: clamp(80px, 12vh, 150px); }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--f-mono); font-size: 11px;
+  letter-spacing: .34em; text-transform: uppercase; color: var(--txt-3);
+}
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: linear-gradient(90deg, var(--m-red), transparent); }
+
+h1, h2, h3 { margin: 0; font-family: var(--f-display); font-weight: 800; line-height: .92; letter-spacing: -.03em; text-wrap: balance; }
+.h-xl { font-size: clamp(46px, 9.6vw, 168px); font-weight: 900; }
+.h-lg { font-size: clamp(24px, 3.4vw, 50px); }
+p { margin: 0; }
+.lead { font-size: clamp(15px, 1.35vw, 20px); font-weight: 300; line-height: 1.65; color: var(--txt-2); max-width: 46ch; }
+.mono { font-family: var(--f-mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.m-stripes { display: flex; width: 64px; height: 4px; overflow: hidden; border-radius: 2px; }
+.m-stripes i { flex: 1; }
+.m-stripes i:nth-child(1) { background: var(--m-blue); }
+.m-stripes i:nth-child(2) { background: var(--m-navy); }
+.m-stripes i:nth-child(3) { background: var(--m-red); }
+
+/* ---------- auto ---------- */
+.car-svg, .car-front-svg { width: 100%; height: auto; overflow: visible; }
+.car-svg .pnl, .car-front-svg .pnl { fill: var(--paint); transition: fill .7s var(--ease); }
+.car-svg .shd  { pointer-events: none; }
+.car-svg .part { transform-box: fill-box; will-change: transform, opacity; }
+.car-svg .car-root { transform-box: view-box; transform-origin: 50% 50%; }
+.car-svg .spin { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* ---------- testo spezzato ---------- */
+.w  { display: inline-block; white-space: nowrap; }
+.ch { display: inline-block; will-change: transform, opacity; }
+
+/* ---------- atmosfera ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  opacity: .05; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%);
+}
+#spark { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 20px var(--gutter);
+  border-bottom: 1px solid transparent;
+  transition: background .5s var(--ease), border-color .5s var(--ease);
+}
+.nav.is-solid { background: rgba(6,7,10,.72); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+.nav-brand { display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 800; font-size: 17px; letter-spacing: -.02em; }
+.nav-brand em { font-style: normal; font-weight: 400; color: var(--txt-3); }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  padding: 8px 13px; border-radius: 999px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--txt-2);
+  transition: color .3s, background .3s;
+}
+.nav-links a:hover { color: var(--txt); background: rgba(255,255,255,.06); }
+.nav-meta { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; color: var(--txt-3); }
+@media (max-width: 940px) { .nav-links, .nav-meta { display: none; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; height: 100svh; min-height: 620px; display: flex; flex-direction: column; padding-top: clamp(92px, 11vh, 128px); overflow: hidden; }
+.hero-dust { position: absolute; inset: 0; opacity: .55; }
+.hero-glow {
+  position: absolute; inset: -20% -10% auto -10%; height: 90%; pointer-events: none; filter: blur(20px);
+  background:
+    radial-gradient(46% 52% at 26% 42%, rgba(30,107,214,.20), transparent 70%),
+    radial-gradient(40% 48% at 74% 56%, rgba(226,25,46,.16), transparent 70%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(72% 62% at 50% 46%, #000 20%, transparent 78%);
+          mask-image: radial-gradient(72% 62% at 50% 46%, #000 20%, transparent 78%);
+}
+.hero-copy { position: relative; z-index: 3; }
+.hero-title { margin-top: 18px; letter-spacing: -.05em; color: #f4f7fb; }
+.hero-title .ch, .footer-big .ch {
+  background: linear-gradient(178deg, #ffffff 20%, #8d97a7 97%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-sub { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; margin-top: 22px; }
+.hero-car { position: relative; z-index: 2; flex: 1; min-height: 0; opacity: 0; }
+.hero-car .holder { position: absolute; inset: 0; }
+.hero-car .car-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-specs { position: relative; z-index: 3; display: flex; gap: clamp(20px, 5vw, 74px); padding-block: 22px 30px; border-top: 1px solid var(--line); }
+.hero-spec { display: flex; align-items: baseline; gap: 8px; }
+.hero-spec b { font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 2.3vw, 32px); letter-spacing: -.03em; }
+.hero-spec span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--txt-3); }
+.scroll-cue { position: absolute; right: var(--gutter); bottom: 132px; z-index: 4; display: grid; gap: 10px; justify-items: center; font-family: var(--f-mono); font-size: 9px; letter-spacing: .3em; color: var(--txt-3); }
+.scroll-cue i { display: block; width: 1px; height: 54px; background: linear-gradient(var(--m-red), transparent); transform-origin: top; animation: cue 2.1s var(--ease) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (max-width: 760px) { .scroll-cue { display: none; } .hero-specs { flex-wrap: wrap; gap: 18px 26px; } }
+
+/* testo con riflesso che scorre */
+.shiny {
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  background: linear-gradient(110deg, #7b8698 38%, #ffffff 50%, #7b8698 62%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 4.5s linear infinite;
+}
+@keyframes shine { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+
+/* ---------- banda scorrevole ---------- */
+.marquee { position: relative; padding-block: 26px; border-block: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.015), transparent); overflow: hidden; }
+.marquee-row { display: flex; width: max-content; will-change: transform; }
+.marquee-row + .marquee-row { margin-top: 6px; }
+.marquee-row span {
+  padding-right: .4em;
+  font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 6vw, 86px);
+  letter-spacing: -.03em; color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,.24);
+}
+.marquee-row.solid span { color: rgba(255,255,255,.06); -webkit-text-stroke-width: 0; }
+
+/* ---------- manifesto ---------- */
+.manifesto-txt { margin-top: 26px; font-family: var(--f-display); font-weight: 600; font-size: clamp(24px, 3.5vw, 52px); line-height: 1.16; letter-spacing: -.025em; }
+.manifesto-txt .w { opacity: .09; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: clamp(46px, 7vw, 86px); background: var(--line); border-block: 1px solid var(--line); }
+.fact { display: grid; gap: 10px; padding: 26px 22px; background: var(--ink); }
+.fact span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--txt-3); }
+.fact b { font-family: var(--f-display); font-weight: 600; font-size: clamp(15px, 1.4vw, 21px); }
+@media (max-width: 800px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- scene in pin ---------- */
+.scene { position: relative; height: 360vh; }
+.scene-doors { height: 340vh; }
+.scene-pin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(86px, 12vh, 130px) 34px; overflow: hidden; }
+.scene-head h2 { margin-top: 12px; }
+.stage { position: relative; flex: 1; min-height: 0; padding-block: 10px; }
+.stage-inner { position: absolute; inset: 10px 0; margin-inline: auto; height: calc(100% - 20px); aspect-ratio: 1200 / 460; max-width: 94vw; }
+.stage-inner .car-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-light {
+  position: absolute; left: 50%; top: 56%; width: 78%; height: 60%; transform: translate(-50%, -50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(30,107,214,.16), transparent 72%);
+  filter: blur(28px); pointer-events: none;
+}
+.scene-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--txt-3); }
+.scene-foot b { color: var(--m-red); font-weight: 500; }
+
+/* etichette dell'esploso */
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.label { position: absolute; opacity: 0; }
+.label i {
+  position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--m-red); box-shadow: 0 0 0 4px rgba(226,25,46,.16);
+}
+.label div {
+  position: absolute; display: grid; gap: 3px;
+  width: clamp(126px, 13vw, 178px); padding: 9px 11px; border-radius: 9px;
+  background: rgba(8,10,14,.82); border: 1px solid rgba(255,255,255,.07);
+  backdrop-filter: blur(9px); box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+.label div::before { content: ''; position: absolute; background: var(--line-2); }
+.label b { font-family: var(--f-mono); font-weight: 400; font-size: 9px; letter-spacing: .24em; color: var(--m-red); }
+.label strong { font-family: var(--f-display); font-weight: 700; font-size: clamp(12px, 1.15vw, 16px); line-height: 1.15; }
+.label em { font-style: normal; font-size: clamp(10px, .82vw, 12px); line-height: 1.4; color: var(--txt-2); }
+.label[data-side="up"] div    { bottom: 20px; left: 50%; transform: translateX(-50%); }
+.label[data-side="down"] div  { top: 20px;    left: 50%; transform: translateX(-50%); }
+.label[data-side="left"] div  { right: 20px;  top: 50%;  transform: translateY(-50%); }
+.label[data-side="right"] div { left: 20px;   top: 50%;  transform: translateY(-50%); }
+.label[data-side="up"] div::before    { left: 50%; bottom: -18px; width: 1px; height: 18px; }
+.label[data-side="down"] div::before  { left: 50%; top: -18px;    width: 1px; height: 18px; }
+.label[data-side="left"] div::before  { right: -18px; top: 50%; width: 18px; height: 1px; }
+.label[data-side="right"] div::before { left: -18px;  top: 50%; width: 18px; height: 1px; }
+@media (max-width: 820px) { .label em { display: none; } }
+
+/* fasi apertura */
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 40px); padding-top: 20px; border-top: 1px solid var(--line); }
+.phase { display: flex; gap: 14px; opacity: .26; transition: opacity .55s var(--ease); }
+.phase.is-on { opacity: 1; }
+.phase b { font-family: var(--f-mono); font-weight: 400; font-size: 10px; letter-spacing: .2em; color: var(--m-red); padding-top: 3px; }
+.phase h3 { font-size: clamp(14px, 1.4vw, 19px); margin-bottom: 5px; }
+.phase p { font-size: clamp(11px, .95vw, 13px); line-height: 1.5; color: var(--txt-2); }
+@media (max-width: 800px) { .phases { grid-template-columns: 1fr; gap: 10px; } .phase p { display: none; } }
+
+/* ---------- il volto ---------- */
+.face-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+.face-copy h2 { margin-top: 14px; }
+.notes { display: grid; gap: 24px; margin-top: clamp(30px, 4vw, 52px); }
+.note { display: flex; gap: 16px; }
+.note > b { font-family: var(--f-mono); font-weight: 400; font-size: 10px; letter-spacing: .2em; color: var(--m-red); padding-top: 4px; }
+.note h3 { font-size: clamp(15px, 1.5vw, 21px); margin-bottom: 6px; }
+.note p { font-size: clamp(12px, 1vw, 14px); line-height: 1.55; color: var(--txt-2); max-width: 40ch; }
+.scramble { color: var(--m-red); opacity: .7; }
+.face-car { perspective: 1400px; filter: drop-shadow(0 40px 70px rgba(0,0,0,.65)); transition: filter .8s var(--ease); }
+.face-car svg { transform-style: preserve-3d; }
+.face-car .cf-beam { opacity: 0; }
+.face-car.is-lit { filter: drop-shadow(0 40px 70px rgba(0,0,0,.65)) drop-shadow(0 0 60px rgba(140,190,255,.12)); }
+@media (max-width: 900px) { .face-grid { grid-template-columns: 1fr; } }
+
+/* ---------- telemetria ---------- */
+.telemetry { overflow: hidden; }
+.dots { position: absolute; inset: 0; -webkit-mask-image: radial-gradient(70% 60% at 50% 50%, #000 30%, transparent 80%); mask-image: radial-gradient(70% 60% at 50% 50%, #000 30%, transparent 80%); }
+.telemetry .wrap { position: relative; z-index: 2; }
+.tele-title { margin-top: 14px; }
+.grad {
+  background: linear-gradient(92deg, #ffffff, var(--m-blue), var(--m-red), #ffffff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: grad 9s linear infinite;
+}
+@keyframes grad { from { background-position: 0 0; } to { background-position: 300% 0; } }
+.tele-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: clamp(40px, 6vw, 70px); }
+.spot {
+  position: relative; overflow: hidden;
+  padding: clamp(20px, 2.2vw, 32px); border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255,255,255,.022);
+}
+.spot::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity .45s var(--ease); pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(226,25,46,.16), transparent 70%);
+}
+.spot:hover::after { opacity: 1; }
+.tele-v { display: flex; align-items: baseline; gap: 7px; }
+.tele-v b { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 4.4vw, 64px); letter-spacing: -.045em; line-height: 1; }
+.tele-v span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--txt-3); }
+.tele-l { margin-top: 14px; font-size: clamp(12px, 1.1vw, 15px); font-weight: 500; }
+.tele-n { margin-top: 5px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; color: var(--txt-3); }
+.tele-table { margin-top: clamp(40px, 6vw, 76px); }
+.trow { display: grid; grid-template-columns: minmax(120px, 1.1fr) 1fr minmax(140px, 1.3fr); align-items: center; gap: 18px; padding-block: 15px; border-bottom: 1px solid var(--line); }
+.trow span:first-child { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--txt-3); }
+.trow i { height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 3px, transparent 3px 8px); }
+.trow span:last-child { font-size: clamp(12px, 1.15vw, 16px); }
+@media (max-width: 900px) { .tele-grid { grid-template-columns: repeat(2, 1fr); } .trow { grid-template-columns: 1fr 1fr; } .trow i { display: none; } }
+@media (max-width: 520px) { .tele-grid { grid-template-columns: 1fr; } }
+
+/* ---------- livrea ---------- */
+.colors { overflow: hidden; }
+.colors-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.colors-head h2 { margin-top: 14px; }
+.colors-read { text-align: right; }
+.colors-name { font-family: var(--f-display); font-weight: 700; font-size: clamp(18px, 2vw, 28px); }
+.colors-code { margin-top: 6px; font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; color: var(--txt-3); }
+.colors-car { position: relative; width: min(1300px, 100%); margin: clamp(20px, 4vw, 50px) auto 0; }
+.colors-floor {
+  position: absolute; left: 50%; bottom: 8%; width: 86%; height: 34%; transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--paint) 30%, transparent), transparent 72%);
+  filter: blur(30px); pointer-events: none; transition: background .7s var(--ease);
+}
+.swatches { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: clamp(24px, 4vw, 46px); }
+.sw { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 11px; border: 1px solid var(--line); border-radius: 999px; transition: border-color .35s, background .35s; }
+.sw:hover { border-color: var(--line-2); background: rgba(255,255,255,.03); }
+.sw[aria-pressed="true"] { border-color: color-mix(in srgb, var(--sw) 60%, var(--line-2)); background: rgba(255,255,255,.05); }
+.sw i { width: 17px; height: 17px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 1px 2px rgba(255,255,255,.4), inset 0 -2px 4px rgba(0,0,0,.5); }
+.sw span { font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--txt-2); }
+.sw[aria-pressed="true"] span { color: var(--txt); }
+
+/* ---------- chiusura ---------- */
+.footer { position: relative; padding-block: clamp(70px, 10vw, 130px) 40px; border-top: 1px solid var(--line); overflow: hidden; }
+.footer-in { display: grid; justify-items: center; gap: 24px; text-align: center; }
+.footer-big { letter-spacing: -.06em; color: #f4f7fb; }
+.cta { position: relative; margin-top: 6px; padding: 15px 34px; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden; background: linear-gradient(180deg, #14171d, #0a0c10); }
+.cta::before {
+  content: ''; position: absolute; inset: -2px; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--a, 0deg), transparent 0 72%, var(--m-red) 84%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 5s linear infinite;
+}
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --a: 360deg; } }
+.footer-meta { display: grid; justify-items: center; gap: 12px; width: 100%; margin-top: clamp(34px, 6vw, 70px); padding-top: 26px; border-top: 1px solid var(--line); }
+.footer-meta p { max-width: 62ch; font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; line-height: 1.7; color: var(--txt-3); }
+.footer-meta p + p { opacity: .7; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 820px) {
+  .hero { padding-top: 88px; }
+  .hero-car .car-svg { transform: scale(1.42); }
+  .hero-sub { margin-top: 16px; gap: 12px; }
+  .hero-specs { padding-block: 16px 22px; }
+  .scene, .scene-doors { height: 300vh; }
+  .scene-pin { justify-content: center; gap: clamp(18px, 4vh, 40px); padding-block: 84px 26px; }
+  .stage { flex: 0 0 auto; height: 42vh; }
+  .stage-inner .car-svg { transform: scale(1.22); }
+  .scene-foot { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .label div { width: 116px; padding: 7px 9px; }
+  .label strong { font-size: 11px; }
+  .colors-head { flex-direction: column; align-items: flex-start; }
+  .colors-read { text-align: left; }
+  .swatches { justify-content: flex-start; }
+}
+
+/* ---------- meno movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue i, .shiny, .grad, .cta::before { animation: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+</style>
+
+<canvas id="spark" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top" data-go="top">
+    <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>M4 <em>Competition</em></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#esploso" data-go="esploso">Esploso</a>
+    <a href="#apertura" data-go="apertura">Apertura</a>
+    <a href="#volto" data-go="volto">Il volto</a>
+    <a href="#telemetria" data-go="telemetria">Telemetria</a>
+    <a href="#colori" data-go="colori">Colori</a>
+  </nav>
+  <div class="nav-meta">G82 · 2021—</div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <canvas class="hero-dust" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
+    <div class="hero-copy wrap">
+      <div class="eyebrow">BMW · G82 · Monaco di Baviera</div>
+      <h1 class="h-xl hero-title" data-split>M4 COMPETITION</h1>
+      <div class="hero-sub">
+        <p class="lead" data-blur>Sei cilindri in linea. Due turbo. Un telaio nato per la pista e omologato per la strada.</p>
+        <p class="shiny">Scorri per smontarla</p>
+      </div>
+    </div>
+
+    <div class="hero-car" id="heroCar"><div class="holder"><svg class="car-svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade-cs1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".30" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gSpec-cs1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gGlass-cs1" x1=".1" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#b9dcff" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#2e4358" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0b1118" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gCarbon-cs1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#272c35"/>
+    </linearGradient>
+    <radialGradient id="gTire-cs1" cx=".5" cy=".5" r=".5">
+      <stop offset=".6" stop-color="#090a0d"/><stop offset=".8" stop-color="#191c22"/><stop offset=".97" stop-color="#0b0c10"/><stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="gRim-cs1" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#c3cad8"/><stop offset=".4" stop-color="#6b7382"/><stop offset=".72" stop-color="#39404c"/><stop offset="1" stop-color="#98a1b1"/>
+    </linearGradient>
+    <linearGradient id="gLampF-cs1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/><stop offset=".55" stop-color="#93b9da"/><stop offset="1" stop-color="#3a5169"/>
+    </linearGradient>
+    <linearGradient id="gLampR-cs1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c1016"/><stop offset=".35" stop-color="#e02434"/><stop offset="1" stop-color="#7d121c"/>
+    </linearGradient>
+    <linearGradient id="gLower-cs1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gGrille-cs1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#141821"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <g id="wheelDef-cs1">
+      <circle r="76" fill="url(#gTire-cs1)"/>
+      <circle r="76" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="1.2"/>
+      <circle r="67" fill="none" stroke="#23272f" stroke-width="2.5"/>
+      <circle r="62" fill="none" stroke="#101318" stroke-width="4"/>
+      <circle r="58" fill="#0d0f13"/>
+      <circle r="56" fill="#1c2027" stroke="url(#gRim-cs1)" stroke-width="3"/>
+      <g fill="url(#gRim-cs1)">
+        <g><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(72)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(144)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(216)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(288)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+      </g>
+      <circle r="15" fill="#0f1116" stroke="#6a7383" stroke-width="1.5"/>
+      <circle r="7" fill="#2a323d"/>
+    </g>
+
+    <g id="brakeDef-cs1">
+      <circle r="48" fill="#3a4049"/>
+      <circle r="48" fill="none" stroke="#646c7b" stroke-width="1.5"/>
+      <circle r="41" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="32" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="24" fill="#23272f"/>
+      <path d="M-48-14 A48 48 0 0 1 -29-39 L-15-30 A34 34 0 0 0 -28-12 Z" fill="#1d68c8"/>
+    </g>
+  </defs>
+
+  <g class="car-root">
+    <ellipse class="car-shadow" cx="592" cy="396" rx="470" ry="18" fill="#000000" opacity=".6"/>
+
+    <g class="part" data-part="brake-f"><use href="#brakeDef-cs1" x="276" y="329"/></g>
+    <g class="part" data-part="brake-r"><use href="#brakeDef-cs1" x="872" y="329"/></g>
+    <g class="part" data-part="wheel-f"><g class="spin"><use href="#wheelDef-cs1" x="276" y="329"/></g></g>
+    <g class="part" data-part="wheel-r"><g class="spin"><use href="#wheelDef-cs1" x="872" y="329"/></g></g>
+
+    <g class="part" data-part="chassis">
+      <path fill="#12151a" stroke="#333a46" stroke-width="1.2" d="M112 366 L100 340 L94 296 L98 252 L108 218 L130 202
+        C238 194 350 189 452 184 L472 182 L636 112 L742 110
+        C812 118 880 142 935 172 L1030 186 L1058 184 L1072 177 L1080 190 L1084 222 L1082 288 L1072 330 L1052 356
+        L953 358 A86 86 0 0 0 791 358 L355 358 A84 84 0 0 0 197 358 L150 360 Z"/>
+      <path fill="#080a0d" d="M470 196 L640 130 L738 128 L918 180 L900 306 L500 306 Z"/>
+      <rect x="196" y="306" width="856" height="52" fill="#0b0d11"/>
+    </g>
+
+    <g class="part" data-part="engine">
+      <rect x="214" y="238" width="192" height="76" rx="7" fill="#252a33" stroke="#525a6b" stroke-width="1.5"/>
+      <rect x="230" y="212" width="150" height="32" rx="9" fill="#30363f" stroke="#5f6878" stroke-width="1.5"/>
+      <rect x="242" y="219" width="126" height="7" rx="3.5" fill="#0e1014"/>
+      <circle cx="198" cy="288" r="25" fill="#2b313a" stroke="#5b6474" stroke-width="1.5"/>
+      <circle cx="198" cy="288" r="11" fill="#111419"/>
+      <path d="M406 250 L438 250 L446 296 L406 296 Z" fill="#272d36" stroke="#4c5566" stroke-width="1.2"/>
+      <g stroke="#626b7c" stroke-width="2.5" fill="none">
+        <path d="M238 246 v-16"/><path d="M272 246 v-16"/><path d="M306 246 v-16"/><path d="M340 246 v-16"/>
+      </g>
+      <path d="M214 318 L406 318 L400 336 L220 336 Z" fill="#1b1f26"/>
+    </g>
+
+    <g class="part" data-part="interior">
+      <path d="M474 196 L558 206 L568 240 L520 246 L488 236 Z" fill="#1d2128"/>
+      <ellipse cx="558" cy="244" rx="21" ry="25" fill="none" stroke="#3c434e" stroke-width="5"/>
+      <path d="M634 212 C628 256 630 290 638 316 L692 316 C700 288 702 238 700 212 C686 200 648 200 634 212 Z" fill="#171b21"/>
+      <path d="M644 219 C638 256 640 286 648 310 L684 310 C690 284 692 238 690 219 Z" fill="#232833"/>
+      <path d="M646 224 L688 224" stroke="#c8161d" stroke-width="3"/>
+      <path d="M700 300 L782 300 L790 330 L640 330 L640 312 Z" fill="#1a1e25"/>
+      <rect x="486" y="330" width="302" height="16" rx="3" fill="#0e1116"/>
+    </g>
+
+    <g class="part" data-part="glass">
+      <path fill="url(#gGlass-cs1)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="url(#gGlass-cs1)" d="M776 166 L744 117 L792 124 L846 152 L838 165 Z"/>
+    </g>
+
+    <g class="part" data-part="quarter">
+      <path class="pnl" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.4" d="M788 250 C864 234 950 240 1046 264"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M788 245 C864 229 950 235 1046 259"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="2" d="M872 194 C912 208 928 234 930 262"/>
+      <path fill="url(#gLower-cs1)" d="M782 300 L1050 286 L1040 330 L968 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+    </g>
+
+    <g class="part" data-part="roof">
+      <path fill="url(#gCarbon-cs1)" stroke="#08090c" stroke-width="1" d="M628 120 L636 110 L742 108 L800 122 L794 133 L740 119 L637 121 Z"/>
+      <path fill="#ffffff" opacity=".07" d="M640 112 L738 110 L740 114 L641 116 Z"/>
+    </g>
+
+    <g class="part" data-part="door">
+      <path class="pnl" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path fill="url(#gSpec-cs1)" d="M452 234 L788 224 L788 242 L452 252 Z" opacity=".5"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="2.4" d="M452 256 L786 246"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M452 251 L786 241"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" d="M470 320 C560 310 700 308 780 314"/>
+      <rect x="688" y="210" width="48" height="11" rx="5.5" fill="#0d1015" opacity=".9"/>
+      <path d="M452 332 L784 326 L782 352 L450 356 Z" fill="url(#gCarbon-cs1)"/>
+      <path fill="url(#gGlass-cs1)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="#ffffff" opacity=".1" d="M498 174 L620 124 L648 124 L520 176 Z"/>
+    </g>
+
+    <g class="part" data-part="fender">
+      <path class="pnl" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path fill="url(#gSpec-cs1)" d="M196 246 L452 238 L452 256 L198 264 Z" opacity=".45"/>
+      <path d="M368 232 L420 228 L426 286 L374 288 Z" fill="#0c0f13"/>
+      <path d="M376 240 L416 237 L420 278 L380 280 Z" fill="#1a1e26"/>
+      <g stroke="#525a68" stroke-width="2.2"><path d="M382 248 L412 246"/><path d="M383 259 L413 257"/><path d="M384 270 L414 268"/></g>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.2" d="M200 266 C282 252 380 248 452 250"/>
+      <path fill="url(#gLower-cs1)" d="M200 300 L452 292 L448 358 L355 358 A84 84 0 0 0 197 358 Z"/>
+    </g>
+
+    <g class="part" data-part="hood">
+      <path class="pnl" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path fill="#ffffff" opacity=".22" d="M142 202 C250 194 350 189 452 184 L452 187 C350 191 250 196 143 204 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.3" d="M150 205 C252 197 352 192 452 188"/>
+    </g>
+
+    <g class="part" data-part="trunk">
+      <path class="pnl" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path fill="#ffffff" opacity=".24" d="M938 174 L1030 185 L1057 182 L1073 172 L1076 176 L1058 186 L1030 189 L938 177 Z"/>
+      <path fill="#000000" opacity=".22" d="M1060 190 L1078 196 L1078 202 L1058 195 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-f">
+      <path class="pnl" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path d="M112 296 L190 302 L195 344 L126 348 L106 326 Z" fill="#090b0f"/>
+      <path d="M120 306 L184 310 L188 336 L130 338 Z" fill="#161a21"/>
+      <path d="M126 314 L180 317 L182 330 L134 331 Z" fill="#0c0f14"/>
+      <path d="M104 348 L196 342 L198 356 L110 364 Z" fill="url(#gCarbon-cs1)"/>
+      <path d="M188 208 L196 268 L190 268 L182 209 Z" fill="#000000" opacity=".18"/>
+    </g>
+
+    <g class="part" data-part="grille">
+      <path fill="url(#gGrille-cs1)" d="M112 212 L130 208 L122 250 L120 296 L124 338 L106 334 L98 292 L102 248 Z"/>
+      <g stroke="#333b47" stroke-width="1.5" fill="none">
+        <path d="M107 224 L126 220"/><path d="M104 244 L123 241"/><path d="M103 264 L121 262"/>
+        <path d="M102 284 L120 283"/><path d="M103 304 L121 304"/><path d="M105 322 L123 323"/>
+      </g>
+      <path fill="#ffffff" opacity=".06" d="M112 212 L130 208 L127 224 L109 228 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-r">
+      <path class="pnl" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path class="shd" fill="url(#gShade-cs1)" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path d="M978 336 L1062 326 L1044 356 L966 358 Z" fill="url(#gCarbon-cs1)"/>
+      <g fill="#08090c">
+        <rect x="986" y="324" width="30" height="14" rx="7"/><rect x="1024" y="316" width="30" height="14" rx="7"/>
+      </g>
+      <g fill="#7e8794" opacity=".5">
+        <rect x="988" y="326" width="26" height="4" rx="2"/><rect x="1026" y="318" width="26" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <g class="part" data-part="lights">
+      <path d="M128 206 L206 198 L212 228 L134 240 Z" fill="#0a0e14"/>
+      <path d="M133 210 L201 203 L206 224 L139 235 Z" fill="url(#gLampF-cs1)"/>
+      <path d="M136 226 L203 218 L205 226 L138 235 Z" fill="#eaf5ff"/>
+      <path d="M140 212 L196 207 L197 212 L141 217 Z" fill="#ffffff" opacity=".75"/>
+      <path d="M1006 194 L1078 206 L1080 236 L1004 224 Z" fill="#0c0608"/>
+      <path d="M1011 199 L1073 210 L1075 222 L1009 212 Z" fill="url(#gLampR-cs1)"/>
+      <path d="M1010 216 L1074 226 L1074 231 L1010 221 Z" fill="#ff5f5f" opacity=".85"/>
+    </g>
+
+    <g class="part" data-part="mirror">
+      <path d="M488 168 L470 150 L440 152 L436 168 L462 178 Z" fill="url(#gCarbon-cs1)"/>
+      <path d="M470 152 L444 154 L442 162 L468 160 Z" fill="#2f353f"/>
+    </g>
+  </g>
+</svg>
+</div></div>
+
+    <div class="hero-specs wrap">
+      <div class="hero-spec"><b class="tnum">510</b><span>CV</span></div>
+      <div class="hero-spec"><b class="tnum">650</b><span>Nm</span></div>
+      <div class="hero-spec"><b class="tnum">3.9</b><span>s 0—100</span></div>
+      <div class="hero-spec"><b class="tnum">290</b><span>km/h</span></div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <!-- ============ BANDA ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-row" data-dir="1"><span>510 CV · 650 Nm · 3.9 s · 290 km/h ·</span></div>
+    <div class="marquee-row solid" data-dir="-1"><span>S58 · BITURBO · M xDRIVE · CFRP ·</span></div>
+  </div>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow">Manifesto</div>
+      <p class="manifesto-txt" data-reveal>Non è una coupé che accelera. È una coupé che decide. Ogni pannello serve a una cosa sola: tenere il sei cilindri incollato all'asfalto quando tutto il resto cede.</p>
+      <div class="facts">
+        <div class="fact"><span>Codice progetto</span><b>G82</b></div>
+        <div class="fact"><span>Architettura</span><b>6 cilindri in linea</b></div>
+        <div class="fact"><span>Alimentazione</span><b>Biturbo TwinPower</b></div>
+        <div class="fact"><span>Trazione</span><b>Posteriore o M xDrive</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 · SCOMPOSIZIONE ============ -->
+  <section class="scene" id="esploso">
+    <div class="scene-pin">
+      <div class="scene-head wrap">
+        <div class="eyebrow">Capitolo 01 — Scomposizione</div>
+        <h2 class="h-lg">Diciannove pezzi,<br>una sola idea.</h2>
+      </div>
+      <div class="stage">
+        <div class="stage-inner" id="explodeStage">
+          <svg class="car-svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade-cs2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".30" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gSpec-cs2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gGlass-cs2" x1=".1" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#b9dcff" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#2e4358" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0b1118" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gCarbon-cs2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#272c35"/>
+    </linearGradient>
+    <radialGradient id="gTire-cs2" cx=".5" cy=".5" r=".5">
+      <stop offset=".6" stop-color="#090a0d"/><stop offset=".8" stop-color="#191c22"/><stop offset=".97" stop-color="#0b0c10"/><stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="gRim-cs2" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#c3cad8"/><stop offset=".4" stop-color="#6b7382"/><stop offset=".72" stop-color="#39404c"/><stop offset="1" stop-color="#98a1b1"/>
+    </linearGradient>
+    <linearGradient id="gLampF-cs2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/><stop offset=".55" stop-color="#93b9da"/><stop offset="1" stop-color="#3a5169"/>
+    </linearGradient>
+    <linearGradient id="gLampR-cs2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c1016"/><stop offset=".35" stop-color="#e02434"/><stop offset="1" stop-color="#7d121c"/>
+    </linearGradient>
+    <linearGradient id="gLower-cs2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gGrille-cs2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#141821"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <g id="wheelDef-cs2">
+      <circle r="76" fill="url(#gTire-cs2)"/>
+      <circle r="76" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="1.2"/>
+      <circle r="67" fill="none" stroke="#23272f" stroke-width="2.5"/>
+      <circle r="62" fill="none" stroke="#101318" stroke-width="4"/>
+      <circle r="58" fill="#0d0f13"/>
+      <circle r="56" fill="#1c2027" stroke="url(#gRim-cs2)" stroke-width="3"/>
+      <g fill="url(#gRim-cs2)">
+        <g><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(72)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(144)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(216)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(288)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+      </g>
+      <circle r="15" fill="#0f1116" stroke="#6a7383" stroke-width="1.5"/>
+      <circle r="7" fill="#2a323d"/>
+    </g>
+
+    <g id="brakeDef-cs2">
+      <circle r="48" fill="#3a4049"/>
+      <circle r="48" fill="none" stroke="#646c7b" stroke-width="1.5"/>
+      <circle r="41" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="32" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="24" fill="#23272f"/>
+      <path d="M-48-14 A48 48 0 0 1 -29-39 L-15-30 A34 34 0 0 0 -28-12 Z" fill="#1d68c8"/>
+    </g>
+  </defs>
+
+  <g class="car-root">
+    <ellipse class="car-shadow" cx="592" cy="396" rx="470" ry="18" fill="#000000" opacity=".6"/>
+
+    <g class="part" data-part="brake-f"><use href="#brakeDef-cs2" x="276" y="329"/></g>
+    <g class="part" data-part="brake-r"><use href="#brakeDef-cs2" x="872" y="329"/></g>
+    <g class="part" data-part="wheel-f"><g class="spin"><use href="#wheelDef-cs2" x="276" y="329"/></g></g>
+    <g class="part" data-part="wheel-r"><g class="spin"><use href="#wheelDef-cs2" x="872" y="329"/></g></g>
+
+    <g class="part" data-part="chassis">
+      <path fill="#12151a" stroke="#333a46" stroke-width="1.2" d="M112 366 L100 340 L94 296 L98 252 L108 218 L130 202
+        C238 194 350 189 452 184 L472 182 L636 112 L742 110
+        C812 118 880 142 935 172 L1030 186 L1058 184 L1072 177 L1080 190 L1084 222 L1082 288 L1072 330 L1052 356
+        L953 358 A86 86 0 0 0 791 358 L355 358 A84 84 0 0 0 197 358 L150 360 Z"/>
+      <path fill="#080a0d" d="M470 196 L640 130 L738 128 L918 180 L900 306 L500 306 Z"/>
+      <rect x="196" y="306" width="856" height="52" fill="#0b0d11"/>
+    </g>
+
+    <g class="part" data-part="engine">
+      <rect x="214" y="238" width="192" height="76" rx="7" fill="#252a33" stroke="#525a6b" stroke-width="1.5"/>
+      <rect x="230" y="212" width="150" height="32" rx="9" fill="#30363f" stroke="#5f6878" stroke-width="1.5"/>
+      <rect x="242" y="219" width="126" height="7" rx="3.5" fill="#0e1014"/>
+      <circle cx="198" cy="288" r="25" fill="#2b313a" stroke="#5b6474" stroke-width="1.5"/>
+      <circle cx="198" cy="288" r="11" fill="#111419"/>
+      <path d="M406 250 L438 250 L446 296 L406 296 Z" fill="#272d36" stroke="#4c5566" stroke-width="1.2"/>
+      <g stroke="#626b7c" stroke-width="2.5" fill="none">
+        <path d="M238 246 v-16"/><path d="M272 246 v-16"/><path d="M306 246 v-16"/><path d="M340 246 v-16"/>
+      </g>
+      <path d="M214 318 L406 318 L400 336 L220 336 Z" fill="#1b1f26"/>
+    </g>
+
+    <g class="part" data-part="interior">
+      <path d="M474 196 L558 206 L568 240 L520 246 L488 236 Z" fill="#1d2128"/>
+      <ellipse cx="558" cy="244" rx="21" ry="25" fill="none" stroke="#3c434e" stroke-width="5"/>
+      <path d="M634 212 C628 256 630 290 638 316 L692 316 C700 288 702 238 700 212 C686 200 648 200 634 212 Z" fill="#171b21"/>
+      <path d="M644 219 C638 256 640 286 648 310 L684 310 C690 284 692 238 690 219 Z" fill="#232833"/>
+      <path d="M646 224 L688 224" stroke="#c8161d" stroke-width="3"/>
+      <path d="M700 300 L782 300 L790 330 L640 330 L640 312 Z" fill="#1a1e25"/>
+      <rect x="486" y="330" width="302" height="16" rx="3" fill="#0e1116"/>
+    </g>
+
+    <g class="part" data-part="glass">
+      <path fill="url(#gGlass-cs2)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="url(#gGlass-cs2)" d="M776 166 L744 117 L792 124 L846 152 L838 165 Z"/>
+    </g>
+
+    <g class="part" data-part="quarter">
+      <path class="pnl" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.4" d="M788 250 C864 234 950 240 1046 264"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M788 245 C864 229 950 235 1046 259"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="2" d="M872 194 C912 208 928 234 930 262"/>
+      <path fill="url(#gLower-cs2)" d="M782 300 L1050 286 L1040 330 L968 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+    </g>
+
+    <g class="part" data-part="roof">
+      <path fill="url(#gCarbon-cs2)" stroke="#08090c" stroke-width="1" d="M628 120 L636 110 L742 108 L800 122 L794 133 L740 119 L637 121 Z"/>
+      <path fill="#ffffff" opacity=".07" d="M640 112 L738 110 L740 114 L641 116 Z"/>
+    </g>
+
+    <g class="part" data-part="door">
+      <path class="pnl" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path fill="url(#gSpec-cs2)" d="M452 234 L788 224 L788 242 L452 252 Z" opacity=".5"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="2.4" d="M452 256 L786 246"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M452 251 L786 241"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" d="M470 320 C560 310 700 308 780 314"/>
+      <rect x="688" y="210" width="48" height="11" rx="5.5" fill="#0d1015" opacity=".9"/>
+      <path d="M452 332 L784 326 L782 352 L450 356 Z" fill="url(#gCarbon-cs2)"/>
+      <path fill="url(#gGlass-cs2)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="#ffffff" opacity=".1" d="M498 174 L620 124 L648 124 L520 176 Z"/>
+    </g>
+
+    <g class="part" data-part="fender">
+      <path class="pnl" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path fill="url(#gSpec-cs2)" d="M196 246 L452 238 L452 256 L198 264 Z" opacity=".45"/>
+      <path d="M368 232 L420 228 L426 286 L374 288 Z" fill="#0c0f13"/>
+      <path d="M376 240 L416 237 L420 278 L380 280 Z" fill="#1a1e26"/>
+      <g stroke="#525a68" stroke-width="2.2"><path d="M382 248 L412 246"/><path d="M383 259 L413 257"/><path d="M384 270 L414 268"/></g>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.2" d="M200 266 C282 252 380 248 452 250"/>
+      <path fill="url(#gLower-cs2)" d="M200 300 L452 292 L448 358 L355 358 A84 84 0 0 0 197 358 Z"/>
+    </g>
+
+    <g class="part" data-part="hood">
+      <path class="pnl" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path fill="#ffffff" opacity=".22" d="M142 202 C250 194 350 189 452 184 L452 187 C350 191 250 196 143 204 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.3" d="M150 205 C252 197 352 192 452 188"/>
+    </g>
+
+    <g class="part" data-part="trunk">
+      <path class="pnl" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path fill="#ffffff" opacity=".24" d="M938 174 L1030 185 L1057 182 L1073 172 L1076 176 L1058 186 L1030 189 L938 177 Z"/>
+      <path fill="#000000" opacity=".22" d="M1060 190 L1078 196 L1078 202 L1058 195 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-f">
+      <path class="pnl" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path d="M112 296 L190 302 L195 344 L126 348 L106 326 Z" fill="#090b0f"/>
+      <path d="M120 306 L184 310 L188 336 L130 338 Z" fill="#161a21"/>
+      <path d="M126 314 L180 317 L182 330 L134 331 Z" fill="#0c0f14"/>
+      <path d="M104 348 L196 342 L198 356 L110 364 Z" fill="url(#gCarbon-cs2)"/>
+      <path d="M188 208 L196 268 L190 268 L182 209 Z" fill="#000000" opacity=".18"/>
+    </g>
+
+    <g class="part" data-part="grille">
+      <path fill="url(#gGrille-cs2)" d="M112 212 L130 208 L122 250 L120 296 L124 338 L106 334 L98 292 L102 248 Z"/>
+      <g stroke="#333b47" stroke-width="1.5" fill="none">
+        <path d="M107 224 L126 220"/><path d="M104 244 L123 241"/><path d="M103 264 L121 262"/>
+        <path d="M102 284 L120 283"/><path d="M103 304 L121 304"/><path d="M105 322 L123 323"/>
+      </g>
+      <path fill="#ffffff" opacity=".06" d="M112 212 L130 208 L127 224 L109 228 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-r">
+      <path class="pnl" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path class="shd" fill="url(#gShade-cs2)" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path d="M978 336 L1062 326 L1044 356 L966 358 Z" fill="url(#gCarbon-cs2)"/>
+      <g fill="#08090c">
+        <rect x="986" y="324" width="30" height="14" rx="7"/><rect x="1024" y="316" width="30" height="14" rx="7"/>
+      </g>
+      <g fill="#7e8794" opacity=".5">
+        <rect x="988" y="326" width="26" height="4" rx="2"/><rect x="1026" y="318" width="26" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <g class="part" data-part="lights">
+      <path d="M128 206 L206 198 L212 228 L134 240 Z" fill="#0a0e14"/>
+      <path d="M133 210 L201 203 L206 224 L139 235 Z" fill="url(#gLampF-cs2)"/>
+      <path d="M136 226 L203 218 L205 226 L138 235 Z" fill="#eaf5ff"/>
+      <path d="M140 212 L196 207 L197 212 L141 217 Z" fill="#ffffff" opacity=".75"/>
+      <path d="M1006 194 L1078 206 L1080 236 L1004 224 Z" fill="#0c0608"/>
+      <path d="M1011 199 L1073 210 L1075 222 L1009 212 Z" fill="url(#gLampR-cs2)"/>
+      <path d="M1010 216 L1074 226 L1074 231 L1010 221 Z" fill="#ff5f5f" opacity=".85"/>
+    </g>
+
+    <g class="part" data-part="mirror">
+      <path d="M488 168 L470 150 L440 152 L436 168 L462 178 Z" fill="url(#gCarbon-cs2)"/>
+      <path d="M470 152 L444 154 L442 162 L468 160 Z" fill="#2f353f"/>
+    </g>
+  </g>
+</svg>
+
+          <div class="labels" id="explodeLabels"></div>
+        </div>
+      </div>
+      <div class="scene-foot wrap">
+        <span>Componenti isolati <b class="tnum" id="partCount">0</b>/19</span>
+        <span>continua a scorrere</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · APERTURA ============ -->
+  <section class="scene scene-doors" id="apertura">
+    <div class="scene-pin">
+      <div class="scene-head wrap">
+        <div class="eyebrow">Capitolo 02 — Apertura</div>
+        <h2 class="h-lg">Si apre come<br>si guida.</h2>
+      </div>
+      <div class="stage">
+        <div class="stage-inner" id="doorsStage">
+          <div class="stage-light" aria-hidden="true"></div>
+          <svg class="car-svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade-cs3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".30" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gSpec-cs3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gGlass-cs3" x1=".1" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#b9dcff" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#2e4358" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0b1118" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gCarbon-cs3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#272c35"/>
+    </linearGradient>
+    <radialGradient id="gTire-cs3" cx=".5" cy=".5" r=".5">
+      <stop offset=".6" stop-color="#090a0d"/><stop offset=".8" stop-color="#191c22"/><stop offset=".97" stop-color="#0b0c10"/><stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="gRim-cs3" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#c3cad8"/><stop offset=".4" stop-color="#6b7382"/><stop offset=".72" stop-color="#39404c"/><stop offset="1" stop-color="#98a1b1"/>
+    </linearGradient>
+    <linearGradient id="gLampF-cs3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/><stop offset=".55" stop-color="#93b9da"/><stop offset="1" stop-color="#3a5169"/>
+    </linearGradient>
+    <linearGradient id="gLampR-cs3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c1016"/><stop offset=".35" stop-color="#e02434"/><stop offset="1" stop-color="#7d121c"/>
+    </linearGradient>
+    <linearGradient id="gLower-cs3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gGrille-cs3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#141821"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <g id="wheelDef-cs3">
+      <circle r="76" fill="url(#gTire-cs3)"/>
+      <circle r="76" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="1.2"/>
+      <circle r="67" fill="none" stroke="#23272f" stroke-width="2.5"/>
+      <circle r="62" fill="none" stroke="#101318" stroke-width="4"/>
+      <circle r="58" fill="#0d0f13"/>
+      <circle r="56" fill="#1c2027" stroke="url(#gRim-cs3)" stroke-width="3"/>
+      <g fill="url(#gRim-cs3)">
+        <g><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(72)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(144)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(216)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(288)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+      </g>
+      <circle r="15" fill="#0f1116" stroke="#6a7383" stroke-width="1.5"/>
+      <circle r="7" fill="#2a323d"/>
+    </g>
+
+    <g id="brakeDef-cs3">
+      <circle r="48" fill="#3a4049"/>
+      <circle r="48" fill="none" stroke="#646c7b" stroke-width="1.5"/>
+      <circle r="41" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="32" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="24" fill="#23272f"/>
+      <path d="M-48-14 A48 48 0 0 1 -29-39 L-15-30 A34 34 0 0 0 -28-12 Z" fill="#1d68c8"/>
+    </g>
+  </defs>
+
+  <g class="car-root">
+    <ellipse class="car-shadow" cx="592" cy="396" rx="470" ry="18" fill="#000000" opacity=".6"/>
+
+    <g class="part" data-part="brake-f"><use href="#brakeDef-cs3" x="276" y="329"/></g>
+    <g class="part" data-part="brake-r"><use href="#brakeDef-cs3" x="872" y="329"/></g>
+    <g class="part" data-part="wheel-f"><g class="spin"><use href="#wheelDef-cs3" x="276" y="329"/></g></g>
+    <g class="part" data-part="wheel-r"><g class="spin"><use href="#wheelDef-cs3" x="872" y="329"/></g></g>
+
+    <g class="part" data-part="chassis">
+      <path fill="#12151a" stroke="#333a46" stroke-width="1.2" d="M112 366 L100 340 L94 296 L98 252 L108 218 L130 202
+        C238 194 350 189 452 184 L472 182 L636 112 L742 110
+        C812 118 880 142 935 172 L1030 186 L1058 184 L1072 177 L1080 190 L1084 222 L1082 288 L1072 330 L1052 356
+        L953 358 A86 86 0 0 0 791 358 L355 358 A84 84 0 0 0 197 358 L150 360 Z"/>
+      <path fill="#080a0d" d="M470 196 L640 130 L738 128 L918 180 L900 306 L500 306 Z"/>
+      <rect x="196" y="306" width="856" height="52" fill="#0b0d11"/>
+    </g>
+
+    <g class="part" data-part="engine">
+      <rect x="214" y="238" width="192" height="76" rx="7" fill="#252a33" stroke="#525a6b" stroke-width="1.5"/>
+      <rect x="230" y="212" width="150" height="32" rx="9" fill="#30363f" stroke="#5f6878" stroke-width="1.5"/>
+      <rect x="242" y="219" width="126" height="7" rx="3.5" fill="#0e1014"/>
+      <circle cx="198" cy="288" r="25" fill="#2b313a" stroke="#5b6474" stroke-width="1.5"/>
+      <circle cx="198" cy="288" r="11" fill="#111419"/>
+      <path d="M406 250 L438 250 L446 296 L406 296 Z" fill="#272d36" stroke="#4c5566" stroke-width="1.2"/>
+      <g stroke="#626b7c" stroke-width="2.5" fill="none">
+        <path d="M238 246 v-16"/><path d="M272 246 v-16"/><path d="M306 246 v-16"/><path d="M340 246 v-16"/>
+      </g>
+      <path d="M214 318 L406 318 L400 336 L220 336 Z" fill="#1b1f26"/>
+    </g>
+
+    <g class="part" data-part="interior">
+      <path d="M474 196 L558 206 L568 240 L520 246 L488 236 Z" fill="#1d2128"/>
+      <ellipse cx="558" cy="244" rx="21" ry="25" fill="none" stroke="#3c434e" stroke-width="5"/>
+      <path d="M634 212 C628 256 630 290 638 316 L692 316 C700 288 702 238 700 212 C686 200 648 200 634 212 Z" fill="#171b21"/>
+      <path d="M644 219 C638 256 640 286 648 310 L684 310 C690 284 692 238 690 219 Z" fill="#232833"/>
+      <path d="M646 224 L688 224" stroke="#c8161d" stroke-width="3"/>
+      <path d="M700 300 L782 300 L790 330 L640 330 L640 312 Z" fill="#1a1e25"/>
+      <rect x="486" y="330" width="302" height="16" rx="3" fill="#0e1116"/>
+    </g>
+
+    <g class="part" data-part="glass">
+      <path fill="url(#gGlass-cs3)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="url(#gGlass-cs3)" d="M776 166 L744 117 L792 124 L846 152 L838 165 Z"/>
+    </g>
+
+    <g class="part" data-part="quarter">
+      <path class="pnl" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.4" d="M788 250 C864 234 950 240 1046 264"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M788 245 C864 229 950 235 1046 259"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="2" d="M872 194 C912 208 928 234 930 262"/>
+      <path fill="url(#gLower-cs3)" d="M782 300 L1050 286 L1040 330 L968 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+    </g>
+
+    <g class="part" data-part="roof">
+      <path fill="url(#gCarbon-cs3)" stroke="#08090c" stroke-width="1" d="M628 120 L636 110 L742 108 L800 122 L794 133 L740 119 L637 121 Z"/>
+      <path fill="#ffffff" opacity=".07" d="M640 112 L738 110 L740 114 L641 116 Z"/>
+    </g>
+
+    <g class="part" data-part="door">
+      <path class="pnl" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path fill="url(#gSpec-cs3)" d="M452 234 L788 224 L788 242 L452 252 Z" opacity=".5"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="2.4" d="M452 256 L786 246"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M452 251 L786 241"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" d="M470 320 C560 310 700 308 780 314"/>
+      <rect x="688" y="210" width="48" height="11" rx="5.5" fill="#0d1015" opacity=".9"/>
+      <path d="M452 332 L784 326 L782 352 L450 356 Z" fill="url(#gCarbon-cs3)"/>
+      <path fill="url(#gGlass-cs3)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="#ffffff" opacity=".1" d="M498 174 L620 124 L648 124 L520 176 Z"/>
+    </g>
+
+    <g class="part" data-part="fender">
+      <path class="pnl" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path fill="url(#gSpec-cs3)" d="M196 246 L452 238 L452 256 L198 264 Z" opacity=".45"/>
+      <path d="M368 232 L420 228 L426 286 L374 288 Z" fill="#0c0f13"/>
+      <path d="M376 240 L416 237 L420 278 L380 280 Z" fill="#1a1e26"/>
+      <g stroke="#525a68" stroke-width="2.2"><path d="M382 248 L412 246"/><path d="M383 259 L413 257"/><path d="M384 270 L414 268"/></g>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.2" d="M200 266 C282 252 380 248 452 250"/>
+      <path fill="url(#gLower-cs3)" d="M200 300 L452 292 L448 358 L355 358 A84 84 0 0 0 197 358 Z"/>
+    </g>
+
+    <g class="part" data-part="hood">
+      <path class="pnl" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path fill="#ffffff" opacity=".22" d="M142 202 C250 194 350 189 452 184 L452 187 C350 191 250 196 143 204 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.3" d="M150 205 C252 197 352 192 452 188"/>
+    </g>
+
+    <g class="part" data-part="trunk">
+      <path class="pnl" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path fill="#ffffff" opacity=".24" d="M938 174 L1030 185 L1057 182 L1073 172 L1076 176 L1058 186 L1030 189 L938 177 Z"/>
+      <path fill="#000000" opacity=".22" d="M1060 190 L1078 196 L1078 202 L1058 195 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-f">
+      <path class="pnl" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path d="M112 296 L190 302 L195 344 L126 348 L106 326 Z" fill="#090b0f"/>
+      <path d="M120 306 L184 310 L188 336 L130 338 Z" fill="#161a21"/>
+      <path d="M126 314 L180 317 L182 330 L134 331 Z" fill="#0c0f14"/>
+      <path d="M104 348 L196 342 L198 356 L110 364 Z" fill="url(#gCarbon-cs3)"/>
+      <path d="M188 208 L196 268 L190 268 L182 209 Z" fill="#000000" opacity=".18"/>
+    </g>
+
+    <g class="part" data-part="grille">
+      <path fill="url(#gGrille-cs3)" d="M112 212 L130 208 L122 250 L120 296 L124 338 L106 334 L98 292 L102 248 Z"/>
+      <g stroke="#333b47" stroke-width="1.5" fill="none">
+        <path d="M107 224 L126 220"/><path d="M104 244 L123 241"/><path d="M103 264 L121 262"/>
+        <path d="M102 284 L120 283"/><path d="M103 304 L121 304"/><path d="M105 322 L123 323"/>
+      </g>
+      <path fill="#ffffff" opacity=".06" d="M112 212 L130 208 L127 224 L109 228 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-r">
+      <path class="pnl" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path class="shd" fill="url(#gShade-cs3)" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path d="M978 336 L1062 326 L1044 356 L966 358 Z" fill="url(#gCarbon-cs3)"/>
+      <g fill="#08090c">
+        <rect x="986" y="324" width="30" height="14" rx="7"/><rect x="1024" y="316" width="30" height="14" rx="7"/>
+      </g>
+      <g fill="#7e8794" opacity=".5">
+        <rect x="988" y="326" width="26" height="4" rx="2"/><rect x="1026" y="318" width="26" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <g class="part" data-part="lights">
+      <path d="M128 206 L206 198 L212 228 L134 240 Z" fill="#0a0e14"/>
+      <path d="M133 210 L201 203 L206 224 L139 235 Z" fill="url(#gLampF-cs3)"/>
+      <path d="M136 226 L203 218 L205 226 L138 235 Z" fill="#eaf5ff"/>
+      <path d="M140 212 L196 207 L197 212 L141 217 Z" fill="#ffffff" opacity=".75"/>
+      <path d="M1006 194 L1078 206 L1080 236 L1004 224 Z" fill="#0c0608"/>
+      <path d="M1011 199 L1073 210 L1075 222 L1009 212 Z" fill="url(#gLampR-cs3)"/>
+      <path d="M1010 216 L1074 226 L1074 231 L1010 221 Z" fill="#ff5f5f" opacity=".85"/>
+    </g>
+
+    <g class="part" data-part="mirror">
+      <path d="M488 168 L470 150 L440 152 L436 168 L462 178 Z" fill="url(#gCarbon-cs3)"/>
+      <path d="M470 152 L444 154 L442 162 L468 160 Z" fill="#2f353f"/>
+    </g>
+  </g>
+</svg>
+
+        </div>
+      </div>
+      <div class="phases wrap" id="phases">
+        <div class="phase"><b>01</b><div><h3>Cofano</h3><p>Sotto: il sei cilindri S58, biturbo, basamento chiuso e albero forgiato.</p></div></div>
+        <div class="phase"><b>02</b><div><h3>Portiera</h3><p>Cristalli senza cornice, sedili a guscio, cinture M a contrasto.</p></div></div>
+        <div class="phase"><b>03</b><div><h3>Baule</h3><p>Spoiler integrato nel portellone e 440 litri di carico utile.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 · IL VOLTO ============ -->
+  <section class="section" id="volto">
+    <div class="wrap face-grid">
+      <div class="face-copy">
+        <div class="eyebrow">Capitolo 03 — Il volto</div>
+        <h2 class="h-lg">Impossibile<br>non riconoscerla.</h2>
+        <div class="notes">
+          <div class="note"><b>01</b><div><h3 data-scramble>Calandra verticale</h3><p>Doppio rene a sviluppo verticale: più aria ai radiatori, più identità.</p></div></div>
+          <div class="note"><b>02</b><div><h3 data-scramble>Fari adattivi</h3><p>Firma luminosa a due elementi, abbaglianti a matrice di LED.</p></div></div>
+          <div class="note"><b>03</b><div><h3 data-scramble>Prese laterali</h3><p>Alimentano intercooler e freni anteriori.</p></div></div>
+        </div>
+      </div>
+      <div class="face-car" id="faceCar"><svg class="car-front-svg" viewBox="0 0 900 660" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="fBody-cf1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".26"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".42"/>
+    </linearGradient>
+    <linearGradient id="fSide-cf1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000000" stop-opacity=".5"/>
+      <stop offset=".16" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="fGlass-cf1" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#c9e4ff" stop-opacity=".38"/>
+      <stop offset=".5" stop-color="#25384c" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#080d13" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="fCarbon-cf1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3039"/><stop offset=".5" stop-color="#111419"/><stop offset="1" stop-color="#262b34"/>
+    </linearGradient>
+    <linearGradient id="fGrille-cf1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#191d25"/><stop offset=".5" stop-color="#0a0d12"/><stop offset="1" stop-color="#040507"/>
+    </linearGradient>
+    <linearGradient id="fLamp-cf1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0d1219"/><stop offset=".5" stop-color="#2a3442"/><stop offset="1" stop-color="#0d1219"/>
+    </linearGradient>
+    <radialGradient id="fHalo-cf1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#bfe4ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g class="cf-root">
+    <ellipse cx="450" cy="618" rx="330" ry="20" fill="#000000" opacity=".6"/>
+
+    <!-- ruote che sbucano ai lati -->
+    <g class="cf-part" data-cf="wheels">
+      <path d="M96 432 L150 428 L156 596 L100 600 Z" fill="#0a0c0f"/>
+      <path d="M804 432 L750 428 L744 596 L800 600 Z" fill="#0a0c0f"/>
+    </g>
+
+    <!-- tetto + parabrezza -->
+    <g class="cf-part" data-cf="roof">
+      <path d="M262 66 L638 66 L664 96 L236 96 Z" fill="url(#fCarbon-cf1)"/>
+      <path d="M236 96 L664 96 L716 186 L184 186 Z" fill="url(#fGlass-cf1)"/>
+      <path d="M250 104 L330 104 L246 178 L196 178 Z" fill="#ffffff" opacity=".07"/>
+      <path d="M184 186 L716 186 L724 200 L176 200 Z" fill="#14181f"/>
+    </g>
+
+    <!-- specchietti M -->
+    <g class="cf-part" data-cf="mirrors">
+      <path d="M176 206 L120 196 L86 206 L92 232 L150 236 L180 226 Z" fill="url(#fCarbon-cf1)"/>
+      <path d="M724 206 L780 196 L814 206 L808 232 L750 236 L720 226 Z" fill="url(#fCarbon-cf1)"/>
+      <path d="M120 200 L92 208 L96 224 L128 222 Z" fill="#39414d"/>
+      <path d="M780 200 L808 208 L804 224 L772 222 Z" fill="#39414d"/>
+    </g>
+
+    <!-- cofano e spalle -->
+    <g class="cf-part" data-cf="body">
+      <path class="pnl" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <path fill="url(#fBody-cf1)" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <path fill="url(#fSide-cf1)" d="M176 200 L724 200 L780 262 L812 336 L822 430 L810 520 L90 520 L78 430 L88 336 L120 262 Z"/>
+      <!-- power domes -->
+      <path fill="none" stroke="#000000" stroke-opacity=".22" stroke-width="3" d="M296 208 C286 238 282 262 284 292"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" d="M301 208 C291 238 287 262 289 292"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".22" stroke-width="3" d="M604 208 C614 238 618 262 616 292"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2" d="M599 208 C609 238 613 262 611 292"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2.5" d="M120 300 C240 286 660 286 780 300"/>
+    </g>
+
+    <!-- fari -->
+    <g class="cf-part" data-cf="lights">
+      <path d="M120 292 L318 300 L322 344 L128 342 Z" fill="#090d13"/>
+      <path d="M780 292 L582 300 L578 344 L772 342 Z" fill="#090d13"/>
+      <g class="cf-beam">
+        <path d="M132 302 L310 309 L312 322 L136 318 Z" fill="#dceeff"/>
+        <path d="M768 302 L590 309 L588 322 L764 318 Z" fill="#dceeff"/>
+        <path d="M140 326 L226 328 L226 336 L142 334 Z" fill="#9ec9ee"/>
+        <path d="M760 326 L674 328 L674 336 L758 334 Z" fill="#9ec9ee"/>
+        <ellipse cx="200" cy="316" rx="120" ry="42" fill="url(#fHalo-cf1)" opacity=".5"/>
+        <ellipse cx="700" cy="316" rx="120" ry="42" fill="url(#fHalo-cf1)" opacity=".5"/>
+      </g>
+    </g>
+
+    <!-- calandra verticale -->
+    <g class="cf-part" data-cf="grille">
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="#05070a"/>
+      <rect x="458" y="238" width="90" height="268" rx="18" fill="#05070a"/>
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="url(#fGrille-cf1)"/>
+      <rect x="458" y="238" width="90" height="268" rx="18" fill="url(#fGrille-cf1)"/>
+      <g class="cf-slats" stroke="#39414f" stroke-width="3" stroke-linecap="round">
+        <path d="M364 252 L364 492"/><path d="M380 250 L380 494"/><path d="M396 249 L396 495"/>
+        <path d="M412 250 L412 494"/><path d="M428 252 L428 492"/>
+        <path d="M470 252 L470 492"/><path d="M486 250 L486 494"/><path d="M502 249 L502 495"/>
+        <path d="M518 250 L518 494"/><path d="M534 252 L534 492"/>
+      </g>
+      <rect x="352" y="238" width="90" height="268" rx="18" fill="none" stroke="#5b6474" stroke-width="0"/>
+      <rect x="350" y="236" width="94" height="272" rx="20" fill="none" stroke="#2f3743" stroke-width="3"/>
+      <rect x="456" y="236" width="94" height="272" rx="20" fill="none" stroke="#2f3743" stroke-width="3"/>
+    </g>
+
+    <!-- paraurti inferiore -->
+    <g class="cf-part" data-cf="bumper">
+      <path d="M90 520 L810 520 L800 566 L100 566 Z" fill="url(#fCarbon-cf1)"/>
+      <path d="M104 396 L332 404 L340 500 L112 500 Z" fill="#07090c"/>
+      <path d="M118 410 L322 417 L328 488 L124 488 Z" fill="#12161d"/>
+      <path d="M796 396 L568 404 L560 500 L788 500 Z" fill="#07090c"/>
+      <path d="M782 410 L578 417 L572 488 L776 488 Z" fill="#12161d"/>
+      <g stroke="#2b323d" stroke-width="3">
+        <path d="M126 432 L320 438"/><path d="M126 452 L320 458"/><path d="M126 472 L320 476"/>
+        <path d="M774 432 L580 438"/><path d="M774 452 L580 458"/><path d="M774 472 L580 476"/>
+      </g>
+      <path d="M100 552 L800 552 L796 570 L104 570 Z" fill="#0a0c10"/>
+      <path d="M340 508 L560 508 L556 534 L344 534 Z" fill="#0b0e13"/>
+    </g>
+  </g>
+</svg>
+</div>
+    </div>
+  </section>
+
+  <!-- ============ 04 · TELEMETRIA ============ -->
+  <section class="section telemetry" id="telemetria">
+    <canvas class="dots" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="eyebrow">Capitolo 04 — Telemetria</div>
+      <h2 class="h-lg tele-title">I numeri non<br><span class="grad">si discutono.</span></h2>
+
+      <div class="tele-grid">
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="510">0</b><span>CV</span></div>
+          <div class="tele-l">Potenza massima</div><div class="tele-n">a 6.250 giri/min</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="650">0</b><span>Nm</span></div>
+          <div class="tele-l">Coppia massima</div><div class="tele-n">da 2.750 a 5.500 giri</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="3.9" data-dec="1">0</b><span>s</span></div>
+          <div class="tele-l">0—100 km/h</div><div class="tele-n">3,5 s con M xDrive</div>
+        </div>
+        <div class="spot">
+          <div class="tele-v"><b class="tnum" data-count="290">0</b><span>km/h</span></div>
+          <div class="tele-l">Velocità massima</div><div class="tele-n">con M Driver’s Package</div>
+        </div>
+      </div>
+
+      <div class="tele-table">
+        <div class="trow"><span>Motore</span><i></i><span>S58B30T0 · 2.993 cm³</span></div>
+        <div class="trow"><span>Architettura</span><i></i><span>6 cilindri in linea, biturbo</span></div>
+        <div class="trow"><span>Cambio</span><i></i><span>8 rapporti M Steptronic</span></div>
+        <div class="trow"><span>Regime massimo</span><i></i><span>7.200 giri/min</span></div>
+        <div class="trow"><span>Massa DIN</span><i></i><span>1.725 kg</span></div>
+        <div class="trow"><span>Passo</span><i></i><span>2.857 mm</span></div>
+        <div class="trow"><span>Pneumatici</span><i></i><span>275/35 R19 — 285/30 R20</span></div>
+        <div class="trow"><span>Freni</span><i></i><span>M Compound · opz. carboceramici</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 · LIVREA ============ -->
+  <section class="section colors" id="colori">
+    <div class="wrap">
+      <div class="colors-head">
+        <div>
+          <div class="eyebrow">Capitolo 05 — Livrea</div>
+          <h2 class="h-lg">Sette modi<br>di dire M4.</h2>
+        </div>
+        <div class="colors-read">
+          <div class="colors-name" id="paintName">Alpinweiß</div>
+          <div class="colors-code" id="paintCode">Codice 300 · #EEF0F3</div>
+        </div>
+      </div>
+      <div class="colors-car" id="colorsCar">
+        <div class="colors-floor" aria-hidden="true"></div>
+        <svg class="car-svg" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gShade-cs4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".34"/>
+      <stop offset=".30" stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".06"/>
+      <stop offset=".84" stop-color="#000000" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="gSpec-cs4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gGlass-cs4" x1=".1" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#b9dcff" stop-opacity=".5"/>
+      <stop offset=".45" stop-color="#2e4358" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#0b1118" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gCarbon-cs4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c313a"/><stop offset=".5" stop-color="#12151a"/><stop offset="1" stop-color="#272c35"/>
+    </linearGradient>
+    <radialGradient id="gTire-cs4" cx=".5" cy=".5" r=".5">
+      <stop offset=".6" stop-color="#090a0d"/><stop offset=".8" stop-color="#191c22"/><stop offset=".97" stop-color="#0b0c10"/><stop offset="1" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="gRim-cs4" x1=".15" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#c3cad8"/><stop offset=".4" stop-color="#6b7382"/><stop offset=".72" stop-color="#39404c"/><stop offset="1" stop-color="#98a1b1"/>
+    </linearGradient>
+    <linearGradient id="gLampF-cs4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf5ff"/><stop offset=".55" stop-color="#93b9da"/><stop offset="1" stop-color="#3a5169"/>
+    </linearGradient>
+    <linearGradient id="gLampR-cs4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c1016"/><stop offset=".35" stop-color="#e02434"/><stop offset="1" stop-color="#7d121c"/>
+    </linearGradient>
+    <linearGradient id="gLower-cs4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#000000" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="gGrille-cs4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#05060a"/><stop offset=".6" stop-color="#141821"/><stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <g id="wheelDef-cs4">
+      <circle r="76" fill="url(#gTire-cs4)"/>
+      <circle r="76" fill="none" stroke="#000000" stroke-opacity=".85" stroke-width="1.2"/>
+      <circle r="67" fill="none" stroke="#23272f" stroke-width="2.5"/>
+      <circle r="62" fill="none" stroke="#101318" stroke-width="4"/>
+      <circle r="58" fill="#0d0f13"/>
+      <circle r="56" fill="#1c2027" stroke="url(#gRim-cs4)" stroke-width="3"/>
+      <g fill="url(#gRim-cs4)">
+        <g><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(72)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(144)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(216)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+        <g transform="rotate(288)"><path d="M-4.6-14 L-13-49 L-6-52 L-1-15.5 Z"/><path d="M4.6-14 L13-49 L6-52 L1-15.5 Z"/></g>
+      </g>
+      <circle r="15" fill="#0f1116" stroke="#6a7383" stroke-width="1.5"/>
+      <circle r="7" fill="#2a323d"/>
+    </g>
+
+    <g id="brakeDef-cs4">
+      <circle r="48" fill="#3a4049"/>
+      <circle r="48" fill="none" stroke="#646c7b" stroke-width="1.5"/>
+      <circle r="41" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="32" fill="none" stroke="#22262d" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle r="24" fill="#23272f"/>
+      <path d="M-48-14 A48 48 0 0 1 -29-39 L-15-30 A34 34 0 0 0 -28-12 Z" fill="#1d68c8"/>
+    </g>
+  </defs>
+
+  <g class="car-root">
+    <ellipse class="car-shadow" cx="592" cy="396" rx="470" ry="18" fill="#000000" opacity=".6"/>
+
+    <g class="part" data-part="brake-f"><use href="#brakeDef-cs4" x="276" y="329"/></g>
+    <g class="part" data-part="brake-r"><use href="#brakeDef-cs4" x="872" y="329"/></g>
+    <g class="part" data-part="wheel-f"><g class="spin"><use href="#wheelDef-cs4" x="276" y="329"/></g></g>
+    <g class="part" data-part="wheel-r"><g class="spin"><use href="#wheelDef-cs4" x="872" y="329"/></g></g>
+
+    <g class="part" data-part="chassis">
+      <path fill="#12151a" stroke="#333a46" stroke-width="1.2" d="M112 366 L100 340 L94 296 L98 252 L108 218 L130 202
+        C238 194 350 189 452 184 L472 182 L636 112 L742 110
+        C812 118 880 142 935 172 L1030 186 L1058 184 L1072 177 L1080 190 L1084 222 L1082 288 L1072 330 L1052 356
+        L953 358 A86 86 0 0 0 791 358 L355 358 A84 84 0 0 0 197 358 L150 360 Z"/>
+      <path fill="#080a0d" d="M470 196 L640 130 L738 128 L918 180 L900 306 L500 306 Z"/>
+      <rect x="196" y="306" width="856" height="52" fill="#0b0d11"/>
+    </g>
+
+    <g class="part" data-part="engine">
+      <rect x="214" y="238" width="192" height="76" rx="7" fill="#252a33" stroke="#525a6b" stroke-width="1.5"/>
+      <rect x="230" y="212" width="150" height="32" rx="9" fill="#30363f" stroke="#5f6878" stroke-width="1.5"/>
+      <rect x="242" y="219" width="126" height="7" rx="3.5" fill="#0e1014"/>
+      <circle cx="198" cy="288" r="25" fill="#2b313a" stroke="#5b6474" stroke-width="1.5"/>
+      <circle cx="198" cy="288" r="11" fill="#111419"/>
+      <path d="M406 250 L438 250 L446 296 L406 296 Z" fill="#272d36" stroke="#4c5566" stroke-width="1.2"/>
+      <g stroke="#626b7c" stroke-width="2.5" fill="none">
+        <path d="M238 246 v-16"/><path d="M272 246 v-16"/><path d="M306 246 v-16"/><path d="M340 246 v-16"/>
+      </g>
+      <path d="M214 318 L406 318 L400 336 L220 336 Z" fill="#1b1f26"/>
+    </g>
+
+    <g class="part" data-part="interior">
+      <path d="M474 196 L558 206 L568 240 L520 246 L488 236 Z" fill="#1d2128"/>
+      <ellipse cx="558" cy="244" rx="21" ry="25" fill="none" stroke="#3c434e" stroke-width="5"/>
+      <path d="M634 212 C628 256 630 290 638 316 L692 316 C700 288 702 238 700 212 C686 200 648 200 634 212 Z" fill="#171b21"/>
+      <path d="M644 219 C638 256 640 286 648 310 L684 310 C690 284 692 238 690 219 Z" fill="#232833"/>
+      <path d="M646 224 L688 224" stroke="#c8161d" stroke-width="3"/>
+      <path d="M700 300 L782 300 L790 330 L640 330 L640 312 Z" fill="#1a1e25"/>
+      <rect x="486" y="330" width="302" height="16" rx="3" fill="#0e1116"/>
+    </g>
+
+    <g class="part" data-part="glass">
+      <path fill="url(#gGlass-cs4)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="url(#gGlass-cs4)" d="M776 166 L744 117 L792 124 L846 152 L838 165 Z"/>
+    </g>
+
+    <g class="part" data-part="quarter">
+      <path class="pnl" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M782 174 L860 166 L935 172 L936 186 L1028 198 L1058 197 L1078 203 L1082 272 L1030 296 L990 322 L972 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.4" d="M788 250 C864 234 950 240 1046 264"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M788 245 C864 229 950 235 1046 259"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".16" stroke-width="2" d="M872 194 C912 208 928 234 930 262"/>
+      <path fill="url(#gLower-cs4)" d="M782 300 L1050 286 L1040 330 L968 358 L953 358 A86 86 0 0 0 791 358 L782 358 Z"/>
+    </g>
+
+    <g class="part" data-part="roof">
+      <path fill="url(#gCarbon-cs4)" stroke="#08090c" stroke-width="1" d="M628 120 L636 110 L742 108 L800 122 L794 133 L740 119 L637 121 Z"/>
+      <path fill="#ffffff" opacity=".07" d="M640 112 L738 110 L740 114 L641 116 Z"/>
+    </g>
+
+    <g class="part" data-part="door">
+      <path class="pnl" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M466 184 L788 174 L782 358 L448 358 Z"/>
+      <path fill="url(#gSpec-cs4)" d="M452 234 L788 224 L788 242 L452 252 Z" opacity=".5"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="2.4" d="M452 256 L786 246"/>
+      <path fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.6" d="M452 251 L786 241"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".18" stroke-width="2" d="M470 320 C560 310 700 308 780 314"/>
+      <rect x="688" y="210" width="48" height="11" rx="5.5" fill="#0d1015" opacity=".9"/>
+      <path d="M452 332 L784 326 L782 352 L450 356 Z" fill="url(#gCarbon-cs4)"/>
+      <path fill="url(#gGlass-cs4)" d="M486 178 L634 118 L736 116 L766 166 Z"/>
+      <path fill="#ffffff" opacity=".1" d="M498 174 L620 124 L648 124 L520 176 Z"/>
+    </g>
+
+    <g class="part" data-part="fender">
+      <path class="pnl" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M180 200 C262 195 360 190 452 184 L466 184 L448 358 L355 358 A84 84 0 0 0 197 358 L192 300 Z"/>
+      <path fill="url(#gSpec-cs4)" d="M196 246 L452 238 L452 256 L198 264 Z" opacity=".45"/>
+      <path d="M368 232 L420 228 L426 286 L374 288 Z" fill="#0c0f13"/>
+      <path d="M376 240 L416 237 L420 278 L380 280 Z" fill="#1a1e26"/>
+      <g stroke="#525a68" stroke-width="2.2"><path d="M382 248 L412 246"/><path d="M383 259 L413 257"/><path d="M384 270 L414 268"/></g>
+      <path fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="2.2" d="M200 266 C282 252 380 248 452 250"/>
+      <path fill="url(#gLower-cs4)" d="M200 300 L452 292 L448 358 L355 358 A84 84 0 0 0 197 358 Z"/>
+    </g>
+
+    <g class="part" data-part="hood">
+      <path class="pnl" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M130 202 C238 194 350 189 452 184 L468 183 L470 199 L452 200 C350 205 240 211 136 218 Z"/>
+      <path fill="#ffffff" opacity=".22" d="M142 202 C250 194 350 189 452 184 L452 187 C350 191 250 196 143 204 Z"/>
+      <path fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1.3" d="M150 205 C252 197 352 192 452 188"/>
+    </g>
+
+    <g class="part" data-part="trunk">
+      <path class="pnl" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M935 172 L1030 184 L1058 181 L1074 170 L1082 186 L1080 204 L1058 196 L1028 198 L936 187 Z"/>
+      <path fill="#ffffff" opacity=".24" d="M938 174 L1030 185 L1057 182 L1073 172 L1076 176 L1058 186 L1030 189 L938 177 Z"/>
+      <path fill="#000000" opacity=".22" d="M1060 190 L1078 196 L1078 202 L1058 195 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-f">
+      <path class="pnl" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M136 200 L182 199 L192 300 L197 358 L146 360 L114 362 L102 336 L96 292 L100 248 L112 214 Z"/>
+      <path d="M112 296 L190 302 L195 344 L126 348 L106 326 Z" fill="#090b0f"/>
+      <path d="M120 306 L184 310 L188 336 L130 338 Z" fill="#161a21"/>
+      <path d="M126 314 L180 317 L182 330 L134 331 Z" fill="#0c0f14"/>
+      <path d="M104 348 L196 342 L198 356 L110 364 Z" fill="url(#gCarbon-cs4)"/>
+      <path d="M188 208 L196 268 L190 268 L182 209 Z" fill="#000000" opacity=".18"/>
+    </g>
+
+    <g class="part" data-part="grille">
+      <path fill="url(#gGrille-cs4)" d="M112 212 L130 208 L122 250 L120 296 L124 338 L106 334 L98 292 L102 248 Z"/>
+      <g stroke="#333b47" stroke-width="1.5" fill="none">
+        <path d="M107 224 L126 220"/><path d="M104 244 L123 241"/><path d="M103 264 L121 262"/>
+        <path d="M102 284 L120 283"/><path d="M103 304 L121 304"/><path d="M105 322 L123 323"/>
+      </g>
+      <path fill="#ffffff" opacity=".06" d="M112 212 L130 208 L127 224 L109 228 Z"/>
+    </g>
+
+    <g class="part" data-part="bumper-r">
+      <path class="pnl" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path class="shd" fill="url(#gShade-cs4)" d="M1082 268 L1078 300 L1068 330 L1044 354 L968 358 L988 320 L1030 294 Z"/>
+      <path d="M978 336 L1062 326 L1044 356 L966 358 Z" fill="url(#gCarbon-cs4)"/>
+      <g fill="#08090c">
+        <rect x="986" y="324" width="30" height="14" rx="7"/><rect x="1024" y="316" width="30" height="14" rx="7"/>
+      </g>
+      <g fill="#7e8794" opacity=".5">
+        <rect x="988" y="326" width="26" height="4" rx="2"/><rect x="1026" y="318" width="26" height="4" rx="2"/>
+      </g>
+    </g>
+
+    <g class="part" data-part="lights">
+      <path d="M128 206 L206 198 L212 228 L134 240 Z" fill="#0a0e14"/>
+      <path d="M133 210 L201 203 L206 224 L139 235 Z" fill="url(#gLampF-cs4)"/>
+      <path d="M136 226 L203 218 L205 226 L138 235 Z" fill="#eaf5ff"/>
+      <path d="M140 212 L196 207 L197 212 L141 217 Z" fill="#ffffff" opacity=".75"/>
+      <path d="M1006 194 L1078 206 L1080 236 L1004 224 Z" fill="#0c0608"/>
+      <path d="M1011 199 L1073 210 L1075 222 L1009 212 Z" fill="url(#gLampR-cs4)"/>
+      <path d="M1010 216 L1074 226 L1074 231 L1010 221 Z" fill="#ff5f5f" opacity=".85"/>
+    </g>
+
+    <g class="part" data-part="mirror">
+      <path d="M488 168 L470 150 L440 152 L436 168 L462 178 Z" fill="url(#gCarbon-cs4)"/>
+      <path d="M470 152 L444 154 L442 162 L468 160 Z" fill="#2f353f"/>
+    </g>
+  </g>
+</svg>
+
+      </div>
+      <div class="swatches" id="swatches"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <h2 class="h-xl footer-big" data-split>M4</h2>
+    <p class="lead">Il resto lo racconta il rumore del sei cilindri a 7.200 giri.</p>
+    <button type="button" class="cta magnet" data-go="top"><span class="shiny">Torna in cima</span></button>
+    <div class="footer-meta">
+      <span class="m-stripes" aria-hidden="true"><i></i><i></i><i></i></span>
+      <p>Progetto dimostrativo indipendente, non affiliato né approvato da BMW AG. Marchi e denominazioni citati appartengono ai rispettivi proprietari.</p>
+      <p>Illustrazioni vettoriali originali · animazioni GSAP + ScrollTrigger</p>
+    </div>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script>
+/* ============================================================
+   Anatomia della M4 — logica di pagina
+   Tutto lo scroll passa da ScrollTrigger; le scene con perno
+   usano position:sticky in CSS e una timeline in scrub.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $  = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- dati della scena ---------------- */
+
+  /* la "camera" arretra mentre l'auto si apre */
+  var S = 0.66;
+
+  /* posizione di partenza di ogni componente nel montaggio del hero */
+  var INTRO = {
+    chassis:    { x: 0,    y: 46,   r: 0,   s: 0.98 },
+    engine:     { x: -50,  y: -80,  r: -4,  s: 0.90 },
+    interior:   { x: 10,   y: 70,   r: 0,   s: 0.90 },
+    glass:      { x: 0,    y: -110, r: 0,   s: 0.94 },
+    quarter:    { x: 190,  y: 54,   r: 5,   s: 0.96 },
+    roof:       { x: 24,   y: -150, r: 5,   s: 0.96 },
+    door:       { x: -66,  y: 130,  r: -6,  s: 0.96 },
+    fender:     { x: -180, y: 34,   r: -5,  s: 0.96 },
+    hood:       { x: -34,  y: -132, r: -9,  s: 0.96 },
+    trunk:      { x: 146,  y: -120, r: 9,   s: 0.96 },
+    'bumper-f': { x: -265, y: -14,  r: -7,  s: 0.94 },
+    'bumper-r': { x: 262,  y: 22,   r: 7,   s: 0.94 },
+    grille:     { x: -320, y: 34,   r: -6,  s: 0.90 },
+    lights:     { x: -220, y: -78,  r: -4,  s: 0.90 },
+    mirror:     { x: -100, y: -96,  r: -14, s: 0.90 },
+    'wheel-f':  { x: -110, y: 168,  r: -40, s: 0.86 },
+    'wheel-r':  { x: 118,  y: 176,  r: 40,  s: 0.86 },
+    'brake-f':  { x: -46,  y: 126,  r: 0,   s: 0.86 },
+    'brake-r':  { x: 52,   y: 132,  r: 0,   s: 0.86 }
+  };
+
+  /* centro di ogni componente nel sistema di coordinate dell'SVG (1200 x 460) */
+  var CENTER = {
+    chassis: [600, 250], engine: [318, 268], interior: [634, 262], glass: [660, 146],
+    quarter: [930, 262], roof: [712, 119], door: [618, 266], fender: [330, 268],
+    hood: [300, 194], trunk: [1005, 188], 'bumper-f': [146, 280], 'bumper-r': [1028, 312],
+    grille: [112, 274], lights: [168, 220], mirror: [462, 164],
+    'wheel-f': [276, 329], 'wheel-r': [872, 329], 'brake-f': [276, 329], 'brake-r': [872, 329]
+  };
+
+  /* vettore di esplosione di ogni componente */
+  var EXPLODE = {
+    chassis: { x: 0, y: 0, r: 0 },
+    roof: { x: 22, y: -152, r: 4 },
+    glass: { x: 6, y: -104, r: 2 },
+    hood: { x: -62, y: -140, r: -8 },
+    trunk: { x: 152, y: -128, r: 9 },
+    lights: { x: -252, y: -86, r: -4 },
+    'bumper-f': { x: -302, y: -14, r: -6 },
+    grille: { x: -370, y: 30, r: -4 },
+    'bumper-r': { x: 252, y: 34, r: 6 },
+    fender: { x: -188, y: 88, r: -5 },
+    door: { x: -26, y: 152, r: -2 },
+    quarter: { x: 204, y: 98, r: 5 },
+    mirror: { x: -132, y: -114, r: -16 },
+    'wheel-f': { x: -130, y: 152, r: -50 },
+    'wheel-r': { x: 144, y: 160, r: 50 },
+    'brake-f': { x: -56, y: 106, r: 0 },
+    'brake-r': { x: 64, y: 114, r: 0 },
+    engine: { x: -80, y: -54, r: -2 },
+    interior: { x: 38, y: 80, r: 1 }
+  };
+
+  var LABELS = [
+    { part: 'roof',      n: '01', t: 'Tetto in CFRP',       d: 'Fibra di carbonio a vista: baricentro più basso.',     side: 'up' },
+    { part: 'engine',    n: '02', t: 'S58 · 3.0 biturbo',   d: 'Sei cilindri in linea, 510 CV a 6.250 giri.',          side: 'down' },
+    { part: 'hood',      n: '03', t: 'Cofano alleggerito',  d: 'Alluminio, nervature di irrigidimento.',               side: 'down' },
+    { part: 'door',      n: '04', t: 'Porta senza cornice', d: 'Cristalli discendenti, niente montante.',              side: 'down' },
+    { part: 'brake-f',   n: '05', t: 'M Compound',          d: 'Pinze fisse a sei pistoncini, dischi forati.',         side: 'left' },
+    { part: 'wheel-r',   n: '06', t: '20" posteriori',      d: 'Pneumatici 285/30 su cerchi forgiati.',                side: 'down' },
+    { part: 'interior',  n: '07', t: 'Sedili M Carbon',     d: 'Guscio in carbonio: 9,6 kg risparmiati.',              side: 'right' },
+    { part: 'bumper-r',  n: '08', t: 'Diffusore e scarichi', d: 'Quattro terminali, valvole a controllo elettronico.', side: 'down' }
+  ];
+
+  var PAINTS = [
+    { name: 'Alpinweiß',            code: '300', hex: '#eef0f3' },
+    { name: 'São Paulo Yellow',     code: 'C4A', hex: '#e0be1c' },
+    { name: 'Isle of Man Green',    code: 'C4E', hex: '#26402f' },
+    { name: 'Toronto Red',          code: 'A96', hex: '#9d1421' },
+    { name: 'Frozen Portimao Blue', code: 'P7T', hex: '#39678f' },
+    { name: 'Saphirschwarz',        code: '475', hex: '#191c21' },
+    { name: 'Brooklyn Grey',        code: 'C55', hex: '#565d65' }
+  ];
+
+  /* ---------------- utilità ---------------- */
+
+  function part(scope, name) { return scope.querySelector('[data-part="' + name + '"]'); }
+
+  /* spezza il testo in parole e caratteri, per animarli singolarmente */
+  function splitChars(el) {
+    var words = el.textContent.split(' ');
+    var chars = [];
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var ws = document.createElement('span');
+      ws.className = 'w';
+      w.split('').forEach(function (c) {
+        var cs = document.createElement('span');
+        cs.className = 'ch';
+        cs.textContent = c;
+        ws.appendChild(cs);
+        chars.push(cs);
+      });
+      el.appendChild(ws);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return chars;
+  }
+
+  function splitWords(el) {
+    var words = el.textContent.split(' ');
+    var out = [];
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var ws = document.createElement('span');
+      ws.className = 'w';
+      ws.textContent = w;
+      el.appendChild(ws);
+      out.push(ws);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+    return out;
+  }
+
+  function fmt(v, dec) {
+    return v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+
+  /* ---------------- navigazione ---------------- */
+
+  var nav = $('#nav');
+  function onScroll() { nav.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.6); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  $$('[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = a.getAttribute('data-go');
+      var t = id === 'top' ? 0 : $('#' + id).offsetTop;
+      window.scrollTo({ top: t, behavior: REDUCE ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------------- hero: l'auto si monta in volo ---------------- */
+
+  var heroCar = $('#heroCar');
+  var heroSvg = $('.car-svg', heroCar);
+
+  $$('[data-split]').forEach(function (el) {
+    var chars = splitChars(el);
+    if (REDUCE) return;
+    gsap.from(chars, {
+      yPercent: 110, rotateX: -70, opacity: 0,
+      duration: 1.1, ease: 'expo.out', stagger: 0.038,
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+    });
+  });
+
+  $$('[data-blur]').forEach(function (el) {
+    if (REDUCE) return;
+    var words = splitWords(el);
+    gsap.from(words, {
+      y: 14, opacity: 0, filter: 'blur(6px)',
+      duration: 0.7, ease: 'power3.out', stagger: 0.026,
+      scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+    });
+  });
+
+  if (REDUCE) {
+    gsap.set(heroCar, { opacity: 1 });
+  } else {
+    var heroTl = gsap.timeline({ delay: 0.15 });
+    heroTl.set(heroCar, { opacity: 1 });
+    Object.keys(INTRO).forEach(function (name, i) {
+      var el = part(heroSvg, name);
+      if (!el) return;
+      var o = INTRO[name];
+      heroTl.from(el, {
+        x: o.x, y: o.y, rotate: o.r, scale: o.s, opacity: 0,
+        duration: 1.5, ease: 'expo.out'
+      }, i * 0.045);
+    });
+    heroTl.from($$('.spin', heroSvg), { rotate: -260, duration: 1.9, ease: 'expo.out' }, 0.15);
+
+    gsap.to(heroCar, {
+      yPercent: 16, scale: 1.06, opacity: 0.25, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 }
+    });
+    gsap.to('.hero-copy', {
+      yPercent: -28, opacity: 0, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: '60% top', scrub: 0.6 }
+    });
+  }
+
+  /* ---------------- banda: velocità legata allo scroll ---------------- */
+
+  (function marquee() {
+    var rows = $$('.marquee-row');
+    var vel = 0, lastY = window.scrollY;
+
+    rows.forEach(function (row) {
+      var unit = row.firstElementChild;
+      while (row.scrollWidth < window.innerWidth * 2.2) {
+        row.appendChild(unit.cloneNode(true));
+      }
+      row._unit = unit.offsetWidth;
+      row._x = 0;
+    });
+
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      vel = y - lastY;
+      lastY = y;
+    }, { passive: true });
+
+    if (REDUCE) return;
+    gsap.ticker.add(function () {
+      vel *= 0.92;
+      var speed = 0.55 + Math.min(Math.abs(vel) * 0.11, 7);
+      rows.forEach(function (row) {
+        var dir = +row.dataset.dir;
+        var w = row._unit;
+        row._x -= speed * dir;
+        row._x = ((row._x % w) + w) % w - w;
+        row.style.transform = 'translateX(' + row._x + 'px)';
+      });
+    });
+  })();
+
+  /* ---------------- manifesto ---------------- */
+
+  $$('[data-reveal]').forEach(function (el) {
+    var words = splitWords(el);
+    if (REDUCE) { gsap.set(words, { opacity: 1 }); return; }
+    gsap.to(words, {
+      opacity: 1, ease: 'none', stagger: 0.05,
+      scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 62%', scrub: 0.5 }
+    });
+  });
+
+  /* ---------------- 01 · scomposizione ---------------- */
+
+  (function explode() {
+    var stage = $('#explodeStage');
+    var svg = $('.car-svg', stage);
+    var root = $('.car-root', svg);
+    var box = $('#explodeLabels');
+    var counter = $('#partCount');
+
+    /* le etichette seguono il pezzo nella sua posizione finale */
+    LABELS.forEach(function (l) {
+      var c = CENTER[l.part], e = EXPLODE[l.part];
+      var x = 600 + (c[0] + e.x - 600) * S;
+      var y = 230 + (c[1] + e.y - 230) * S;
+      var el = document.createElement('div');
+      el.className = 'label';
+      el.setAttribute('data-side', l.side);
+      el.style.left = (x / 1200 * 100) + '%';
+      el.style.top = (y / 460 * 100) + '%';
+      el.innerHTML = '<i></i><div><b>' + l.n + '</b><strong>' + l.t + '</strong><em>' + l.d + '</em></div>';
+      box.appendChild(el);
+    });
+
+    var labels = $$('.label', box);
+
+    if (REDUCE) {
+      gsap.set(root, { scale: S });
+      Object.keys(EXPLODE).forEach(function (n) {
+        var el = part(svg, n);
+        if (el) gsap.set(el, EXPLODE[n]);
+      });
+      gsap.set(labels, { opacity: 1 });
+      counter.textContent = '19';
+      return;
+    }
+
+    var tl = gsap.timeline({
+      scrollTrigger: { trigger: '#esploso', start: 'top top', end: 'bottom bottom', scrub: 0.9 }
+    });
+
+    tl.to(root, { scale: S, ease: 'power1.inOut', duration: 1 }, 0);
+    Object.keys(EXPLODE).forEach(function (n, i) {
+      var el = part(svg, n);
+      if (!el) return;
+      var o = EXPLODE[n];
+      tl.to(el, { x: o.x, y: o.y, rotate: o.r, ease: 'power2.inOut', duration: 1 }, i * 0.028);
+    });
+    tl.to($$('.spin', svg), { rotate: 180, ease: 'none', duration: 1.2 }, 0);
+    tl.fromTo(labels,
+      { opacity: 0, y: 14, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', stagger: 0.07, duration: 0.4, ease: 'power2.out' },
+      0.75);
+
+    var n = { v: 0 };
+    gsap.to(n, {
+      v: 19, ease: 'none', snap: { v: 1 },
+      onUpdate: function () { counter.textContent = Math.round(n.v); },
+      scrollTrigger: { trigger: '#esploso', start: 'top top', end: 'bottom bottom', scrub: 0.9 }
+    });
+  })();
+
+  /* ---------------- 02 · apertura ---------------- */
+
+  (function doors() {
+    var stage = $('#doorsStage');
+    var svg = $('.car-svg', stage);
+    var root = $('.car-root', svg);
+    var phases = $$('.phase', $('#phases'));
+    var spins = $$('.spin', svg);
+
+    var hood = part(svg, 'hood'), door = part(svg, 'door'), trunk = part(svg, 'trunk');
+    var mirror = part(svg, 'mirror'), fender = part(svg, 'fender');
+    var quarter = part(svg, 'quarter'), engine = part(svg, 'engine'), interior = part(svg, 'interior');
+
+    /* i perni sono quelli veri: cofano sul parabrezza, baule sul lunotto,
+       porta sul montante anteriore */
+    hood.style.transformOrigin = '100% 100%';
+    trunk.style.transformOrigin = '0% 100%';
+    door.style.transformOrigin = '0% 50%';
+    mirror.style.transformOrigin = '-8% 50%';
+    root.style.transformOrigin = '50% 50%';
+
+    var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
+    var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+
+    function render(p) {
+      var h = ease(seg(p, 0.02, 0.30));
+      var d = ease(seg(p, 0.30, 0.58));
+      var t = ease(seg(p, 0.58, 0.82));
+
+      hood.style.transform  = 'rotate(' + (30 * h) + 'deg)';
+      trunk.style.transform = 'rotate(' + (-25 * t) + 'deg)';
+      door.style.transform  = 'perspective(1100px) rotateY(' + (-60 * d) + 'deg)';
+      mirror.style.transform = door.style.transform;
+
+      /* i pannelli si smaterializzano per mostrare cosa coprono */
+      fender.style.opacity = String(1 - 0.86 * h);
+      engine.style.opacity = String(0.25 + 0.75 * h);
+      quarter.style.opacity = String(1 - 0.4 * t);
+      interior.style.opacity = String(0.3 + 0.7 * d);
+
+      root.style.transform = 'scale(' + (1 - 0.06 * p) + ') translateX(' + (-3 * p) + '%)';
+      spins.forEach(function (s) { s.style.transform = 'rotate(' + (-42 * p) + 'deg)'; });
+
+      var idx = p < 0.30 ? 0 : p < 0.58 ? 1 : 2;
+      phases.forEach(function (el, i) { el.classList.toggle('is-on', i === idx); });
+    }
+
+    if (REDUCE) { render(0.9); return; }
+
+    ScrollTrigger.create({
+      trigger: '#apertura', start: 'top top', end: 'bottom bottom', scrub: 0.8,
+      onUpdate: function (self) { render(self.progress); }
+    });
+    render(0);
+  })();
+
+  /* ---------------- 03 · il volto ---------------- */
+
+  (function face() {
+    var host = $('#faceCar');
+    var svg = $('svg', host);
+    var slats = $$('.cf-slats path', svg);
+    var beam = $('.cf-beam', svg);
+
+    if (REDUCE) {
+      host.classList.add('is-lit');
+      beam.style.opacity = '1';
+      return;
+    }
+
+    gsap.set(slats, { transformOrigin: '50% 50%', scaleY: 0, opacity: 0 });
+
+    ScrollTrigger.create({
+      trigger: '#volto', start: 'top 65%', once: true,
+      onEnter: function () {
+        gsap.to(slats, { scaleY: 1, opacity: 1, duration: 0.7, stagger: 0.035, ease: 'expo.out' });
+        gsap.to(beam, { opacity: 1, duration: 0.5, delay: 0.45, ease: 'power2.out' });
+        host.classList.add('is-lit');
+      }
+    });
+
+    gsap.fromTo(svg, { rotateX: 9, scale: 0.94 }, {
+      rotateX: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '#volto', start: 'top bottom', end: 'center center', scrub: 0.8 }
+    });
+
+    /* parallasse col puntatore */
+    var section = $('#volto');
+    section.addEventListener('mousemove', function (e) {
+      var r = section.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - 0.5;
+      var dy = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(svg, { rotateY: dx * 13, rotateX: -dy * 9, duration: 0.8, ease: 'power2.out', overwrite: 'auto' });
+    });
+    section.addEventListener('mouseleave', function () {
+      gsap.to(svg, { rotateY: 0, rotateX: 0, duration: 1, ease: 'power2.out' });
+    });
+  })();
+
+  /* ---------------- testo che si decifra ---------------- */
+
+  var GLYPHS = 'ABCDEFGHILMNOPQRSTUVZ0123456789/\\';
+  $$('[data-scramble]').forEach(function (el) {
+    var text = el.textContent;
+    if (REDUCE) return;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 88%', once: true,
+      onEnter: function () {
+        var i = 0;
+        var id = setInterval(function () {
+          i += 1;
+          var done = Math.floor(i / 2);
+          if (done >= text.length) { el.textContent = text; clearInterval(id); return; }
+          var rest = text.slice(done).split('').map(function (c) {
+            return c === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          }).join('');
+          el.innerHTML = text.slice(0, done) + '<span class="scramble">' + rest + '</span>';
+        }, 34);
+      }
+    });
+  });
+
+  /* ---------------- 04 · contatori ---------------- */
+
+  $$('[data-count]').forEach(function (el) {
+    var to = parseFloat(el.dataset.count);
+    var dec = parseInt(el.dataset.dec || '0', 10);
+    if (REDUCE) { el.textContent = fmt(to, dec); return; }
+    var o = { v: 0 };
+    ScrollTrigger.create({
+      trigger: el, start: 'top 88%', once: true,
+      onEnter: function () {
+        gsap.to(o, {
+          v: to, duration: 1.9, ease: 'power2.out',
+          onUpdate: function () { el.textContent = fmt(o.v, dec); }
+        });
+      }
+    });
+  });
+
+  /* ---------------- 05 · livrea ---------------- */
+
+  (function colors() {
+    var box = $('#swatches');
+    var section = $('#colori');
+    var nameEl = $('#paintName'), codeEl = $('#paintCode');
+
+    PAINTS.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sw magnet';
+      b.style.setProperty('--sw', p.hex);
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.setAttribute('aria-label', p.name);
+      b.innerHTML = '<i></i><span>' + p.name + '</span>';
+      b.addEventListener('click', function () {
+        section.style.setProperty('--paint', p.hex);
+        nameEl.textContent = p.name;
+        codeEl.textContent = 'Codice ' + p.code + ' · ' + p.hex.toUpperCase();
+        $$('.sw', box).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        if (!REDUCE) gsap.fromTo(nameEl, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' });
+      });
+      box.appendChild(b);
+    });
+  })();
+
+  /* ---------------- micro-interazioni ---------------- */
+
+  $$('.spot').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  if (!REDUCE) {
+    document.addEventListener('mousemove', function (e) {
+      $$('.magnet').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var dx = e.clientX - cx, dy = e.clientY - cy;
+        var dist = Math.hypot(dx, dy);
+        var range = 92;
+        if (dist < range) {
+          var k = (1 - dist / range) * 0.26;
+          el.style.transform = 'translate(' + dx * k + 'px,' + dy * k + 'px)';
+        } else if (el.style.transform) {
+          el.style.transform = '';
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* ---------------- superfici disegnate ---------------- */
+
+  function fitCanvas(cv) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = cv.getBoundingClientRect();
+    cv.width = Math.max(1, Math.round(r.width * dpr));
+    cv.height = Math.max(1, Math.round(r.height * dpr));
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: r.width, h: r.height };
+  }
+
+  /* pulviscolo del hero */
+  (function dust() {
+    var cv = $('.hero-dust');
+    if (!cv || REDUCE) return;
+    var COLORS = ['#1e6bd6', '#e2192e', '#8ea3c4', '#ffffff'];
+    var bits = [], view;
+
+    function build() {
+      view = fitCanvas(cv);
+      bits = [];
+      var n = Math.round(Math.min(140, view.w / 11));
+      for (var i = 0; i < n; i++) {
+        bits.push({
+          x: Math.random() * view.w, y: Math.random() * view.h,
+          r: Math.random() * 1.7 + 0.4,
+          vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
+          a: Math.random() * 0.5 + 0.12,
+          c: COLORS[Math.floor(Math.random() * COLORS.length)]
+        });
+      }
+    }
+    build();
+    window.addEventListener('resize', build);
+
+    gsap.ticker.add(function () {
+      var ctx = view.ctx;
+      ctx.clearRect(0, 0, view.w, view.h);
+      for (var i = 0; i < bits.length; i++) {
+        var b = bits[i];
+        b.x += b.vx; b.y += b.vy;
+        if (b.x < 0) b.x = view.w; if (b.x > view.w) b.x = 0;
+        if (b.y < 0) b.y = view.h; if (b.y > view.h) b.y = 0;
+        ctx.globalAlpha = b.a;
+        ctx.fillStyle = b.c;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    });
+  })();
+
+  /* griglia di punti reattiva della telemetria */
+  (function dotGrid() {
+    var cv = $('.dots');
+    if (!cv || REDUCE) return;
+    var GAP = 30, view, pts = [], mx = -9999, my = -9999;
+
+    function build() {
+      view = fitCanvas(cv);
+      pts = [];
+      for (var y = GAP / 2; y < view.h; y += GAP) {
+        for (var x = GAP / 2; x < view.w; x += GAP) pts.push({ x: x, y: y });
+      }
+      draw();
+    }
+
+    function draw() {
+      var ctx = view.ctx;
+      ctx.clearRect(0, 0, view.w, view.h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var d = Math.hypot(p.x - mx, p.y - my);
+        var k = Math.max(0, 1 - d / 140);
+        ctx.fillStyle = k > 0.02
+          ? 'rgba(226,25,46,' + (0.12 + k * 0.75) + ')'
+          : 'rgba(126,140,164,0.26)';
+        var r = 1 + k * 1.7;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+
+    build();
+    window.addEventListener('resize', build);
+    $('#telemetria').addEventListener('mousemove', function (e) {
+      var r = cv.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      draw();
+    });
+    $('#telemetria').addEventListener('mouseleave', function () { mx = my = -9999; draw(); });
+  })();
+
+  /* scintilla al clic */
+  (function spark() {
+    var cv = $('#spark');
+    if (!cv || REDUCE) return;
+    var view = fitCanvas(cv);
+    var live = [];
+    window.addEventListener('resize', function () { view = fitCanvas(cv); });
+
+    document.addEventListener('click', function (e) {
+      for (var i = 0; i < 9; i++) live.push({ x: e.clientX, y: e.clientY, a: (i / 9) * 6.2832, t: performance.now() });
+    });
+
+    gsap.ticker.add(function () {
+      var ctx = view.ctx;
+      ctx.clearRect(0, 0, view.w, view.h);
+      if (!live.length) return;
+      var now = performance.now();
+      live = live.filter(function (s) { return now - s.t < 430; });
+      ctx.strokeStyle = '#e2192e';
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      for (var i = 0; i < live.length; i++) {
+        var s = live[i];
+        var p = (now - s.t) / 430;
+        var e2 = 1 - Math.pow(1 - p, 3);
+        var d0 = 19 * e2, len = 9 * (1 - p);
+        ctx.globalAlpha = 1 - p;
+        ctx.beginPath();
+        ctx.moveTo(s.x + Math.cos(s.a) * d0, s.y + Math.sin(s.a) * d0);
+        ctx.lineTo(s.x + Math.cos(s.a) * (d0 + len), s.y + Math.sin(s.a) * (d0 + len));
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    });
+  })();
+
+  /* le misure cambiano quando arrivano i font */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+  }
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+
+</script>
